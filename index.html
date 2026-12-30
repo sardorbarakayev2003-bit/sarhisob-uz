@@ -2036,6 +2036,13 @@
       const q = ($("lentaSearch")?.value || "").trim().toLowerCase();
       const flt = $("lentaFilter")?.value || "all";
 
+      const myUid =
+        (typeof state !== "undefined" && state.user?.uid) ||
+        (typeof auth !== "undefined" && auth?.currentUser?.uid) ||
+        (typeof currentUser !== "undefined" && currentUser?.uid) ||
+        (window.firebase?.auth?.()?.currentUser?.uid) ||
+        "";
+
       const items = state.reviews.filter((r) => {
         if (flt === "kitob" && r.type !== "kitob") return false;
         if (flt === "kino" && r.type === "kitob") return false;
