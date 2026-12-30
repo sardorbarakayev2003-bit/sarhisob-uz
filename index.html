@@ -3340,7 +3340,14 @@ User's favorites: ${favorites || "classic literature, sci-fi, psychology, grippi
 Requested mood/topic: ${mood || "varied high-quality picks"}.
 STRICTLY EXCLUDE these already read/watched titles: ${exclude || "none"}.
 Return ONLY a valid JSON array of 5 objects: [{"title":"...","creator":"author or director","genre":"...","reason":"1-2 sentence Uzbek explanation"}]`;
-          const raw = await callGemini(prompt, true);
+          const strictRule = /movie|film|kino|serial/i.test(String(type))
+            ? `\n\nSTRICT RULE: Recommend ONLY MOVIES, TV SERIES, OR ANIMATED FILMS (cinema). Do NOT include any books, novels, or literature, even if the user's history has mostly books. The "creator" field must be the film director.`
+            : /book|kitob/i.test(String(type))
+              ? `\n\nSTRICT RULE: Recommend ONLY BOOKS (literature/novels/non-fiction). Do NOT include any movies, TV series, or cartoons. The "creator" field must be the book author.`
+              : "";
+          const raw = await callGemini(prompt + strictRule, true);
+          const arr = JSON.parse(raw.replace(/```json|```/g, "").trim());
+          state.aiRecs = (Array.isArray(arr) ? arr : []).map((x) => ({ ...x, type }));
           const arr = JSON.parse(raw.replace(/```json|```/g, "").trim());
           state.aiRecs = (Array.isArray(arr) ? arr : []).map((x) => ({ ...x, type }));
           renderRecommendations();
