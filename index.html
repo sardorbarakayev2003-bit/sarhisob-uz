@@ -2735,7 +2735,7 @@
       const rating = $("studioRating").value.trim() || "9.5";
       const review = $("studioReview").value.trim() || "Taqriz matningiz shu yerda koʻrinadi...";
       const quote = $("studioQuote").value.trim();
-      const handle = $("studioHandle").value.trim() || "@sarhisob_uz";
+      const handle = $("studioHandle").value.trim() || "sarhisob-uz.vercel.app";
 
       let curY = 175;
 
@@ -2833,7 +2833,7 @@
       const rating = $("studioRating").value.trim() || "9.5";
       const review = $("studioReview").value.trim();
       const quote = $("studioQuote").value.trim();
-      const handle = $("studioHandle").value.trim() || "@sarhisob_uz";
+      const handle = $("studioHandle").value.trim() || "sarhisob-uz.vercel.app";
       const style = $("studioTextStyle").value;
       const isBook = $("studioType").value.includes("KITOB");
       const icon = isBook ? "📚" : "🎬";
@@ -2856,7 +2856,7 @@
       $("studioReview").value = payload.review || "";
       $("studioQuote").value = "";
       $("studioType").value = payload.typeLabel || "KITOB TAQRIZI";
-      $("studioHandle").value = localStorage.getItem(HANDLE_KEY) || "@sarhisob_uz";
+      $("studioHandle").value = localStorage.getItem(HANDLE_KEY) || "sarhisob-uz.vercel.app";
 
       state.studioCoverUrl = payload.coverUrl || "";
       state.studioImgObj = null;
