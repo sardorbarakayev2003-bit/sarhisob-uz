@@ -1423,7 +1423,7 @@
 
   <div id="toastWrap" class="toast-wrap"></div>
 
-  <script type="module">
+ <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
       getAuth,
@@ -1431,16 +1431,15 @@
       signInWithPopup,
       signInWithRedirect,
       signOut,
-      
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
-    import { getAuth, onAuthStateChanged, ... } from "...firebase-auth.js";
+    import {
       getFirestore,
       doc,
       setDoc,
       getDoc,
       collection,
-      addDoc,
-      updateDoc,
+      addDoc,,
       deleteDoc,
       onSnapshot,
       query,
