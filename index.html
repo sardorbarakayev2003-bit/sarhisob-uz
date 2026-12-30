@@ -1679,9 +1679,7 @@
       try {
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-        db = typeof initializeFirestore === "function"
-          ? initializeFirestore(app, { experimentalAutoDetectLongPolling: true })
-          : getFirestore(app);
+       db = getFirestore(app);
         firebaseReady = true;
 
         // Public listeners for Lenta & Reyting
