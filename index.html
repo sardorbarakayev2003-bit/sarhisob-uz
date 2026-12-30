@@ -1902,29 +1902,48 @@
         const aiPrompt = `Return ONLY valid JSON for the movie, TV series, or animation "${q}" based on IMDb data:
 {"title":"official title","category":"Kino or Serial or Multfilm","director":"director or creator","releaseYear":2024,"durationMinutes":120,"imdbRating":"8.4","genre":"Uzbek genre e.g. Drama, Fantastika","imdbId":"tt0000000"}`;
 
-        const [aiRes, tvRes, itRes] = await Promise.allSettled([
-          callGemini(aiPrompt, true),
-          fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`).then((r) => r.json()),
-          fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=6`).then((r) => r.json())
-        ]);
+        const [omdbRes, tvRes, itRes] = await Promise.allSettled([
+        fetch(`/api/omdb?q=${encodeURIComponent(q)}`).then((r) => r.json()),
+        fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`).then((r) => r.json()),
+        fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=6`).then((r) => r.json())
+      ]);
 
-        if (aiRes.status === "fulfilled" && aiRes.value) {
-          try {
-            const clean = aiRes.value.replace(/```json|```/g, "").trim();
-            const info = JSON.parse(clean);
-            if (info.director && !$("movieDirector").value) $("movieDirector").value = info.director;
-            if (info.durationMinutes) $("movieDuration").value = parseInt(info.durationMinutes, 10) || "";
-            if (info.imdbRating) $("movieImdbRating").value = info.imdbRating;
-            if (info.releaseYear) $("movieReleaseYear").value = info.releaseYear;
-            if (info.genre) $("movieGenre").value = info.genre;
-            if (["Kino", "Serial", "Multfilm"].includes(info.category)) {
-              $("movieCategory").value = info.category;
-              toggleSeriesCalc();
-            }
-            if (info.imdbId && /^tt\d+/.test(info.imdbId)) {
-              $("movieImdbLink").href = `https://www.imdb.com/title/${info.imdbId}/`;
-            }
-            toast("IMDb maʼlumotlari toʻldirildi!");
+      let omdbOk = false;
+      if (omdbRes.status === "fulfilled" && omdbRes.value && omdbRes.value.found) {
+        const o = omdbRes.value;
+        omdbOk = true;
+        if (o.director && !$("movieDirector").value) $("movieDirector").value = o.director;
+        if (o.runtime) $("movieDuration").value = parseInt(o.runtime, 10) || "";
+        if (o.imdbRating) $("movieImdbRating").value = o.imdbRating;
+        if (o.year) $("movieReleaseYear").value = parseInt(o.year, 10) || "";
+        if (o.genre) $("movieGenre").value = o.genre;
+        const cat = /animation/i.test(o.genre) ? "Multfilm" : (o.type === "series" ? "Serial" : "Kino");
+        $("movieCategory").value = cat;
+        toggleSeriesCalc();
+        if (o.imdbId && /^tt\d+/.test(o.imdbId)) {
+          $("movieImdbLink").href = `https://www.imdb.com/title/${o.imdbId}/`;
+        }
+        toast("OMDb / IMDb ma'lumotlari to'ldirildi!");
+      }
+
+      if (!omdbOk) {
+        try {
+          const aiVal = await callGemini(aiPrompt, true);
+          const clean = aiVal.replace(/```json|```/g, "").trim();
+          const info = JSON.parse(clean);
+          if (info.director && !$("movieDirector").value) $("movieDirector").value = info.director;
+          if (info.durationMinutes) $("movieDuration").value = parseInt(info.durationMinutes, 10) || "";
+          if (info.imdbRating) $("movieImdbRating").value = info.imdbRating;
+          if (info.releaseYear) $("movieReleaseYear").value = info.releaseYear;
+          if (info.genre) $("movieGenre").value = info.genre;
+          if (["Kino", "Serial", "Multfilm"].includes(info.category)) {
+            $("movieCategory").value = info.category;
+            toggleSeriesCalc();
+          }
+          if (info.imdbId && /^tt\d+/.test(info.imdbId)) {
+            $("movieImdbLink").href = `https://www.imdb.com/title/${info.imdbId}/`;
+          }
+          toast("IMDb ma'lumotlari AI orqali to'ldirildi!");
           } catch (e) {
             console.warn("AI JSON parse skip:", e);
           }
