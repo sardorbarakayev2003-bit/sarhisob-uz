@@ -4,7 +4,7 @@ function extractText(data) {
   if (Array.isArray(data.outputs)) {
     const parts = [];
     for (const item of data.outputs) {
-      if (!item) continue;
+      if (!item || item.type === "thought" || item.thought === true) continue;
       if (typeof item === "string") {
         parts.push(item);
       } else if (typeof item.text === "string" && item.text.trim()) {
@@ -13,11 +13,11 @@ function extractText(data) {
         parts.push(item.content);
       } else if (Array.isArray(item.content)) {
         for (const p of item.content) {
-          if (p && typeof p.text === "string") parts.push(p.text);
+          if (p && !p.thought && typeof p.text === "string") parts.push(p.text);
         }
       } else if (Array.isArray(item.parts)) {
         for (const p of item.parts) {
-          if (p && typeof p.text === "string") parts.push(p.text);
+          if (p && !p.thought && typeof p.text === "string") parts.push(p.text);
         }
       }
     }
@@ -31,7 +31,8 @@ function extractText(data) {
 
   if (Array.isArray(data.candidates)) {
     const text = data.candidates[0]?.content?.parts
-      ?.map((p) => (p && typeof p.text === "string" ? p.text : ""))
+      ?.filter((p) => p && !p.thought && typeof p.text === "string")
+      .map((p) => p.text)
       .join("")
       .trim();
     if (text) return text;
@@ -47,6 +48,55 @@ async function fetchWithTimeout(url, options, timeoutMs) {
     return await fetch(url, { ...options, signal: controller.signal });
   } finally {
     clearTimeout(timer);
+  }
+}
+
+let cachedFlashModels = null;
+let cachedAt = 0;
+
+async function discoverFlashModels(apiKey) {
+  if (cachedFlashModels && Date.now() - cachedAt < 10 * 60 * 1000) {
+    return cachedFlashModels;
+  }
+  try {
+    const res = await fetchWithTimeout(
+      "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+      { headers: { "x-goog-api-key": apiKey } },
+      5000
+    );
+    if (!res.ok) return [];
+    const data = await res.json().catch(() => ({}));
+    const list = Array.isArray(data.models) ? data.models : [];
+
+    const excluded = /(embedding|tts|image|audio|video|veo|imagen|aqa|robotics|computer|live|transcribe|1\.0|1\.5|2\.0|^gemini-2\.5-flash$)/i;
+
+    const candidates = list
+      .filter((m) => {
+        const name = String(m.name || "").replace(/^models\//, "");
+        const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+        return methods.includes("generateContent") && /flash/i.test(name) && !excluded.test(name);
+      })
+      .map((m) => String(m.name || "").replace(/^models\//, ""));
+
+    candidates.sort((a, b) => {
+      const score = (s) => {
+        let v = 0;
+        if (/gemini-4/i.test(s)) v += 40;
+        else if (/gemini-3/i.test(s)) v += 30;
+        else if (/gemini-2\.5/i.test(s)) v += 20;
+        if (/flash-lite/i.test(s)) v += 2;
+        else if (/flash/i.test(s)) v += 5;
+        if (/preview|exp/i.test(s)) v -= 1;
+        return v;
+      };
+      return score(b) - score(a);
+    });
+
+    cachedFlashModels = candidates.slice(0, 3);
+    cachedAt = Date.now();
+    return cachedFlashModels;
+  } catch (_) {
+    return [];
   }
 }
 
@@ -74,8 +124,8 @@ module.exports = async function handler(req, res) {
       ? `${rawPrompt}\n\nIMPORTANT: Return ONLY valid raw JSON. Do not include markdown code fences or extra commentary.`
       : rawPrompt;
 
-    const customModel = (process.env.GEMINI_MODEL || "").trim();
     const attempts = [];
+    const customModel = (process.env.GEMINI_MODEL || "").trim();
 
     if (customModel) {
       attempts.push({
@@ -86,29 +136,27 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    attempts.push(
-      {
-        name: "interactions:gemini-2.5-flash",
-        url: "https://generativelanguage.googleapis.com/v1beta/interactions",
-        payload: { model: "gemini-2.5-flash", input },
-        timeoutMs: 18000
-      },
-      {
-        name: "generateContent:gemini-2.5-flash",
-        url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    const flashModels = await discoverFlashModels(apiKey);
+    for (const m of flashModels) {
+      attempts.push({
+        name: `generateContent:${m}`,
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
         payload: {
           contents: [{ parts: [{ text: input }] }],
           ...(jsonMode ? { generationConfig: { responseMimeType: "application/json" } } : {})
         },
         timeoutMs: 15000
-      },
+      });
+    }
+
+    attempts.push(
       {
-        name: "interactions:gemini-4-hydrogen-fast",
+        name: "interactions:gemini-4-hydrogen-low",
         url: "https://generativelanguage.googleapis.com/v1beta/interactions",
         payload: {
           model: "gemini-4-hydrogen",
           input,
-          generation_config: { thinking_level: "minimal" }
+          generation_config: { thinking_level: "low" }
         },
         timeoutMs: 20000
       },
@@ -116,11 +164,11 @@ module.exports = async function handler(req, res) {
         name: "interactions:gemini-4-hydrogen",
         url: "https://generativelanguage.googleapis.com/v1beta/interactions",
         payload: { model: "gemini-4-hydrogen", input },
-        timeoutMs: 25000
+        timeoutMs: 50000
       }
     );
 
-    const deadline = Date.now() + 52000;
+    const deadline = Date.now() + 55000;
     let lastError = "Gemini API javob bermadi.";
     let lastStatus = 502;
 
@@ -150,6 +198,7 @@ module.exports = async function handler(req, res) {
             if (jsonMode) {
               text = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
             }
+            console.log(`[OK] ${attempt.name}`);
             return res.status(200).json({ text, modelUsed: attempt.name });
           }
           lastError = "AI bo'sh javob qaytardi.";
