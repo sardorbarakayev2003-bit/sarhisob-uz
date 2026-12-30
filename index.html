@@ -1457,7 +1457,7 @@
       measurementId: "G-H0TT0EL14X"
     };
 
-    const YEARS = [2026, 2027, 2028, 2029, 2030];
+    const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030];
     const MONTHS = [
       "yanvar", "fevral", "mart", "aprel", "may", "iyun",
       "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"
@@ -3115,7 +3115,7 @@
     // 10. EVENT DELEGATION & LISTENERS
     // =========================================================================
     function populateSelects() {
-      const yearOptsAll = `<option value="all">Barcha yillar (2026–2030)</option>` + YEARS.map((y) => `<option value="${y}">${y}-yil</option>`).join("");
+      const yearOptsAll = `<option value="all">Barcha yillar </option>` + YEARS.map((y) => `<option value="${y}">${y}-yil</option>`).join("");
       const yearOptsSingle = YEARS.map((y) => `<option value="${y}">${y}</option>`).join("");
       const monthOpts = MONTHS.map((m) => `<option value="${m}">${m}</option>`).join("");
 
