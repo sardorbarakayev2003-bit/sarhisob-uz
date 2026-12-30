@@ -2044,6 +2044,7 @@
         "";
 
       const items = state.reviews.filter((r) => {
+        if (flt === "mine" && (!myUid || r.uid !== myUid)) return false;
         if (flt === "kitob" && r.type !== "kitob") return false;
         if (flt === "kino" && r.type === "kitob") return false;
         if (q) {
