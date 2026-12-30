@@ -1,5 +1,11 @@
 module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const ALLOWED_ORIGIN = "https://sarhisob-uz.vercel.app";
+const origin = req.headers.origin || "";
+if (origin && origin !== ALLOWED_ORIGIN) {
+  return res.status(403).json({ error: "Ruxsat berilmagan domen." });
+}
+res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
