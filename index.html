@@ -1431,7 +1431,7 @@
       signInWithPopup,
       signInWithRedirect,
       signOut,
-      onAuthStateChanged
+      
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
     import {
       getFirestore,
@@ -1662,16 +1662,33 @@
     // 4. FIREBASE INIT & AUTH
     // =========================================================================
     function initFirebase() {
+      // Keshdan darhol ko'rsatish (kutmasdan ochiladi)
+      try {
+        const cachedRev = JSON.parse(localStorage.getItem("sarhisob_cache_reviews") || "[]");
+        if (Array.isArray(cachedRev) && cachedRev.length) {
+          state.reviews = cachedRev;
+          renderLenta();
+        }
+        const cachedMem = JSON.parse(localStorage.getItem("sarhisob_cache_members") || "[]");
+        if (Array.isArray(cachedMem) && cachedMem.length) {
+          state.members = cachedMem;
+          renderReyting();
+        }
+      } catch (e) {}
+
       try {
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-        db = getFirestore(app);
+        db = typeof initializeFirestore === "function"
+          ? initializeFirestore(app, { experimentalAutoDetectLongPolling: true })
+          : getFirestore(app);
         firebaseReady = true;
 
         // Public listeners for Lenta & Reyting
         const revQ = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
         onSnapshot(revQ, (snap) => {
           state.reviews = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          try { localStorage.setItem("sarhisob_cache_reviews", JSON.stringify(state.reviews)); } catch (e) {}
           renderLenta();
         }, (err) => {
           console.warn("Reviews listener warning:", err.message);
@@ -1679,12 +1696,13 @@
 
         onSnapshot(collection(db, "users"), (snap) => {
           state.members = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+          try { localStorage.setItem("sarhisob_cache_members", JSON.stringify(state.members)); } catch (e) {}
           renderReyting();
         }, (err) => {
           console.warn("Users listener warning:", err.message);
         });
 
-        onAuthStateChanged(auth, async (fbUser) => {
+       onAuthStateChanged(auth, (fbUser) => {
           if (fbUser) {
             state.user = {
               uid: fbUser.uid,
@@ -1694,7 +1712,8 @@
             };
             $("guestBanner")?.classList.add("hidden");
             renderAuthArea();
-            await loadCloudUserProfile(fbUser);
+            renderAll(); // Darhol chizish (kutmasdan)
+            loadCloudUserProfile(fbUser); // Fonda yangilash
           } else {
             state.user = null;
             $("guestBanner")?.classList.remove("hidden");
