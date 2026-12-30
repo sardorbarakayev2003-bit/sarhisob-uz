@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="uz" data-theme="light">
 <head>
+  <script>
+    if (location.hostname.endsWith(".vercel.app") && location.hostname !== "sarhisob-uz.vercel.app") {
+      location.replace("https://sarhisob-uz.vercel.app" + location.pathname + location.search + location.hash);
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sarhisob — Kitob va Kino Kundaligi</title>
