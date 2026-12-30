@@ -1,0 +1,3642 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarhisob — Kitob va Kino Kundaligi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-soft: #F2ECE1;
+      --surface: #FFFFFF;
+      --surface-alt: #FDFBF7;
+      --text: #14213D;
+      --text-muted: #5C677D;
+      --border: #E6DFD3;
+      --primary: #14213D;
+      --primary-contrast: #FFFFFF;
+      --gold: #C9A227;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+      --terra: #B85D3B;
+      --terra-soft: rgba(184, 93, 59, 0.14);
+      --teal: #1F7A6E;
+      --teal-soft: rgba(31, 122, 110, 0.14);
+      --danger: #C53030;
+      --danger-soft: rgba(197, 48, 48, 0.12);
+      --shadow: 0 6px 22px rgba(20, 33, 61, 0.06);
+      --shadow-lg: 0 18px 46px rgba(20, 33, 61, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --input-bg: #FFFFFF;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F141E;
+      --bg-soft: #151C2B;
+      --surface: #182030;
+      --surface-alt: #1E283B;
+      --text: #F1EFEA;
+      --text-muted: #9AA6BC;
+      --border: #2A3548;
+      --primary: #E0B843;
+      --primary-contrast: #0F141E;
+      --gold: #E0B843;
+      --gold-soft: rgba(224, 184, 67, 0.16);
+      --terra: #E07A57;
+      --terra-soft: rgba(224, 122, 87, 0.16);
+      --teal: #38B2A2;
+      --teal-soft: rgba(56, 178, 162, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.55);
+      --input-bg: #111827;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    button { cursor: pointer; border: none; background: none; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14213D, #273D6E);
+      color: #E0B843;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      border: 1px solid rgba(224,184,67,0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.22rem; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; color: var(--text-muted); }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-tab {
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: inline-grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--primary); color: var(--primary-contrast); }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-gold { background: var(--gold); color: #14213D; }
+    .btn-gold:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--gold); background: var(--surface-alt); }
+
+    .btn-soft { background: var(--bg-soft); color: var(--text); }
+    .btn-soft:hover { filter: brightness(0.96); }
+
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    /* Main */
+    main { padding: 24px 0 60px; }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h1 { font-size: 1.75rem; line-height: 1.2; }
+    .section-head p { color: var(--text-muted); font-size: 0.92rem; margin-top: 3px; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+    .toolbar .input { width: auto; flex: 1 1 200px; }
+    .toolbar .select { width: auto; min-width: 125px; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .stat-value { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .stat-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-badiiy { background: rgba(20, 33, 61, 0.12); color: #14213D; }
+    [data-theme="dark"] .badge-badiiy { background: rgba(147, 197, 253, 0.16); color: #93C5FD; }
+    .badge-rivoj { background: var(--terra-soft); color: var(--terra); }
+    .badge-ilmiy { background: var(--teal-soft); color: var(--teal); }
+    .badge-gold { background: var(--gold-soft); color: #9A7710; }
+    [data-theme="dark"] .badge-gold { color: #F2CE5E; }
+    .badge-muted { background: var(--bg-soft); color: var(--text-muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 0.88rem; }
+    th {
+      background: var(--bg-soft);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+    .row-highlight { background: var(--gold-soft) !important; }
+
+    /* Covers & Posters */
+    .thumb {
+      width: 38px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .thumb-placeholder {
+      width: 38px;
+      height: 54px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #14213D, #2A3F6D);
+      color: #E0B843;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1px solid rgba(224,184,67,0.35);
+      flex-shrink: 0;
+    }
+
+    .thumb-lg { width: 68px; height: 98px; border-radius: 9px; font-size: 1.5rem; }
+
+    /* Feed */
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .review-author { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .review-author:hover .author-name { color: var(--gold); text-decoration: underline; }
+    .author-name { font-weight: 600; font-size: 0.9rem; }
+    .review-date { font-size: 0.76rem; color: var(--text-muted); }
+
+    .review-media { display: flex; gap: 13px; align-items: flex-start; }
+    .review-meta h3 { font-size: 1.08rem; line-height: 1.25; }
+    .review-creator { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
+
+    .spoiler-box { position: relative; border-radius: 10px; overflow: hidden; }
+    .spoiler-blur { filter: blur(6px); user-select: none; pointer-events: none; }
+    .spoiler-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(20, 33, 61, 0.55);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+    }
+
+    .review-text { font-size: 0.92rem; white-space: pre-wrap; }
+    .review-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .comments-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-item {
+      background: var(--bg-soft);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+    }
+
+    /* Sarhisob Infographic Cards */
+    .sarhisob-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+
+    .info-kicker {
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .info-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .gold-rule { width: 88px; height: 2px; background: var(--gold); margin: 10px auto; opacity: 0.75; }
+
+    .balance-bar {
+      display: flex;
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .balance-seg { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; padding: 0 6px; }
+    .seg-badiiy { background: #14213D; }
+    .seg-rivoj { background: #B85D3B; }
+    .seg-ilmiy { background: #1F7A6E; }
+
+    .top-list { display: flex; flex-direction: column; gap: 10px; }
+    .top-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .top-rank {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: var(--primary-contrast);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Rating Charts */
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .bar-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; cursor: pointer; }
+    .bar-row:hover .bar-name { color: var(--gold); }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
+    .bar-track { height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--gold)); }
+
+    /* Subtabs */
+    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .subtab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .subtab.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+
+    /* Recommendations Grid */
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 15, 25, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-wide { max-width: 960px; }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-full { grid-column: 1 / -1; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .picker-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .picker-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .picker-card img { width: 100%; height: 118px; object-fit: cover; border-radius: 6px; background: var(--bg-soft); }
+    .picker-title { font-size: 0.74rem; font-weight: 600; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .picker-sub { font-size: 0.68rem; color: var(--text-muted); }
+
+    /* Post Studio */
+    .studio-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .studio-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-soft);
+      padding: 16px;
+      border-radius: 14px;
+    }
+    #studioCanvas {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: block;
+    }
+
+    /* Banner & Toast */
+    .cloud-banner {
+      background: var(--gold-soft);
+      border: 1px solid rgba(201,162,39,0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.87rem;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: #14213D;
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: 11px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--gold);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .studio-layout { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .topbar-inner { gap: 10px; }
+      .nav-tabs { order: 3; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <div class="brand-title">Sarhisob</div>
+          <div class="brand-sub">Kitob va Kino Kundaligi</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Asosiy bo'limlar">
+        <button class="nav-tab active" data-action="switch-tab" data-tab="lenta">📰 Lenta</button>
+        <button class="nav-tab" data-action="switch-tab" data-tab="kitoblar">📚 Kitoblar</button>
+        <button class="nav-tab" data-action="switch-tab" data-tab="kino">🎬 Kino</button>
+        <button class="nav-tab" data-action="switch-tab" data-tab="sarhisob">📊 Sarhisob</button>
+        <button class="nav-tab" data-action="switch-tab" data-tab="tavsiyalar">✨ Tavsiyalar</button>
+        <button class="nav-tab" data-action="switch-tab" data-tab="reyting">🏆 Reyting</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" data-action="toggle-theme" title="Tungi / Kunduzgi rejim">🌙</button>
+        <div id="authArea">
+          <button class="btn btn-primary btn-sm" data-action="login-google">Google bilan kirish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="guestBanner" class="cloud-banner">
+      <span>☁️ Maʼlumotlaringiz boshqa qurilmalarda saqlanishi, Lentaga taqriz yozish va Reytingda koʻrinish uchun <strong>Google bilan kiring</strong>.</span>
+      <button class="btn btn-primary btn-sm" data-action="login-google">Google bilan kirish</button>
+    </div>
+
+    <!-- 1. LENTA -->
+    <section id="sec-lenta" class="section active">
+      <div class="section-head">
+        <div>
+          <h1>Jamoa lentasi</h1>
+          <p>Aʼzolarning kitob, kino, serial va multfilmlar haqidagi qisqa taqrizlari</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline" data-action="open-studio-blank">✨ Post studiyasi</button>
+          <button class="btn btn-primary" data-action="open-review-modal">+ Yangi taqriz</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="lentaSearch" class="input" type="search" placeholder="Taqriz, asar yoki muallif qidirish..." />
+        <select id="lentaFilter" class="select">
+          <option value="all">Barcha turlar</option>
+          <option value="kitob">📚 Kitoblar</option>
+          <option value="kino">🎬 Kino / Serial / Multfilm</option>
+        </select>
+      </div>
+
+      <div id="lentaGrid" class="feed-grid"></div>
+    </section>
+
+    <!-- 2. KITOBLAR -->
+    <section id="sec-kitoblar" class="section">
+      <div class="section-head">
+        <div>
+          <h1>Kitoblar kundaligi</h1>
+          <p>Badiiy, shaxsiy rivojlanish va ilmiy asarlar hisobi</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline" data-action="import-2026-books">📥 2026-yilgi 21 kitob</button>
+          <button class="btn btn-outline" data-action="export-books-csv">📄 CSV eksport</button>
+          <button class="btn btn-primary" data-action="open-book-modal">+ Kitob qoʻshish</button>
+        </div>
+      </div>
+
+      <div id="bookStatsBar" class="stats-grid"></div>
+
+      <div class="toolbar">
+        <input id="bookSearch" class="input" type="search" placeholder="Kitob nomi, muallif yoki janr..." />
+        <select id="bookYearFilter" class="select"></select>
+        <select id="bookTypeFilter" class="select">
+          <option value="all">Barcha turlar</option>
+          <option value="Badiiy">Badiiy</option>
+          <option value="Shaxsiy rivojlanish">Shaxsiy rivojlanish</option>
+          <option value="Ilmiy">Ilmiy</option>
+        </select>
+        <select id="bookFormatFilter" class="select">
+          <option value="all">Barcha shakllar</option>
+          <option value="qogʻoz">Qogʻoz</option>
+          <option value="audio">Audio</option>
+          <option value="elektron">Elektron</option>
+        </select>
+        <select id="bookLangFilter" class="select">
+          <option value="all">Barcha tillar</option>
+          <option value="uzb">Oʻzbekcha</option>
+          <option value="rus">Ruscha</option>
+          <option value="eng">Inglizcha</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Muqova</th>
+              <th>Yil / Oy</th>
+              <th>Kitob nomi</th>
+              <th>Muallif</th>
+              <th>Tili</th>
+              <th>Turi</th>
+              <th>Shakli</th>
+              <th>Bet</th>
+              <th>Janr</th>
+              <th>Baho</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. KINO -->
+    <section id="sec-kino" class="section">
+      <div class="section-head">
+        <div>
+          <h1>Kino, Serial va Multfilmlar</h1>
+          <p>IMDb davomiyligi, reytingi va shaxsiy baholar kundaligi</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline" data-action="export-movies-csv">📄 CSV eksport</button>
+          <button class="btn btn-primary" data-action="open-movie-modal">+ Kino qoʻshish</button>
+        </div>
+      </div>
+
+      <div id="movieStatsBar" class="stats-grid"></div>
+
+      <div class="toolbar">
+        <input id="movieSearch" class="input" type="search" placeholder="Film nomi, rejissyor yoki janr..." />
+        <select id="movieYearFilter" class="select"></select>
+        <select id="movieCatFilter" class="select">
+          <option value="all">Barchasi</option>
+          <option value="Kino">Kino</option>
+          <option value="Serial">Serial</option>
+          <option value="Multfilm">Multfilm</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Poster</th>
+              <th>Yil / Oy</th>
+              <th>Nomi</th>
+              <th>Turi</th>
+              <th>Rejissyor / Yil</th>
+              <th>Davomiyligi</th>
+              <th>IMDb</th>
+              <th>Janr</th>
+              <th>Baho</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="moviesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. SARHISOB -->
+    <section id="sec-sarhisob" class="section">
+      <div class="section-head">
+        <div>
+          <h1>Yillik Sarhisob</h1>
+          <p>Vizual infografika, Telegram kanal posti va PNG kartochkalar</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="sarhisobYearFilter" class="select" style="width:auto;"></select>
+          <select id="sarhisobModeFilter" class="select" style="width:auto;">
+            <option value="all">Umumiy (Kitob + Kino)</option>
+            <option value="books">Faqat Kitoblar</option>
+            <option value="movies">Faqat Kino</option>
+          </select>
+          <button class="btn btn-gold" data-action="copy-telegram-summary">📋 Telegram post nusxalash</button>
+        </div>
+      </div>
+
+      <div id="sarhisobGrid" class="sarhisob-grid"></div>
+    </section>
+
+    <!-- 5. TAVSIYALAR -->
+    <section id="sec-tavsiyalar" class="section">
+      <div class="section-head">
+        <div>
+          <h1>Tavsiyalar va Reja</h1>
+          <p>Didingizga mos AI tavsiyalar, reja va avval oʻqilgan/koʻrilganlar roʻyxati</p>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-action="switch-rec-tab" data-rectab="ai">✨ AI Tavsiyalar</button>
+        <button class="subtab" data-action="switch-rec-tab" data-rectab="plan">📌 Reja roʻyxati (<span id="planCount">0</span>)</button>
+        <button class="subtab" data-action="switch-rec-tab" data-rectab="done">✅ Oʻqiganman / Koʻrganman (<span id="doneCount">0</span>)</button>
+      </div>
+
+      <!-- AI Subtab -->
+      <div id="recPanel-ai">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="toolbar" style="margin-bottom:0;">
+            <select id="aiRecType" class="select">
+              <option value="kitob">📚 Kitob tavsiyasi</option>
+              <option value="kino">🎬 Kino / Serial / Multfilm tavsiyasi</option>
+            </select>
+            <input id="aiRecMood" class="input" type="text" placeholder="Mavzu yoki kayfiyat (ixtiyoriy: masalan, detektiv, ilmiy fantastika, psixologiya...)" />
+            <button id="aiRecBtn" class="btn btn-primary" data-action="generate-ai-recs">✨ Tavsiya olish</button>
+          </div>
+        </div>
+        <div id="aiRecList" class="rec-grid"></div>
+      </div>
+
+      <!-- Plan Subtab -->
+      <div id="recPanel-plan" class="hidden">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="toolbar" style="margin-bottom:0;">
+            <select id="planAddType" class="select">
+              <option value="kitob">Kitob</option>
+              <option value="kino">Kino / Serial</option>
+            </select>
+            <input id="planAddTitle" class="input" type="text" placeholder="Asar nomi..." />
+            <input id="planAddCreator" class="input" type="text" placeholder="Muallif yoki rejissyor..." />
+            <button class="btn btn-primary" data-action="add-plan-manual">+ Rejaga qoʻshish</button>
+          </div>
+        </div>
+        <div id="planList" class="rec-grid"></div>
+      </div>
+
+      <!-- Done Subtab -->
+      <div id="recPanel-done" class="hidden">
+        <div class="toolbar">
+          <select id="doneFilterType" class="select">
+            <option value="all">Barchasi</option>
+            <option value="kitob">📚 Oʻqigan kitoblarim</option>
+            <option value="kino">🎬 Koʻrgan filmlarim</option>
+          </select>
+          <input id="doneAddTitle" class="input" type="text" placeholder="Avval oʻqigan/koʻrgan asar nomi..." />
+          <input id="doneAddCreator" class="input" type="text" placeholder="Muallif / Rejissyor..." />
+          <select id="doneAddType" class="select">
+            <option value="kitob">Kitob</option>
+            <option value="kino">Kino / Serial</option>
+          </select>
+          <button class="btn btn-outline" data-action="add-done-manual">+ Qoʻshish</button>
+        </div>
+        <div id="doneList" class="rec-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. REYTING -->
+    <section id="sec-reyting" class="section">
+      <div class="section-head">
+        <div>
+          <h1>🏆 Reyting</h1>
+          <p>Jamoa faolligi — istalgan aʼzoning ustiga bosib uning kutubxonasini koʻring</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">📚 Kitobxonlar</h3>
+          <div id="chartKitobxonlar"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px;">🎬 Kinoman</h3>
+          <div id="chartKinoman"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Oʻrin</th>
+              <th>Aʼzo</th>
+              <th>Kitoblar</th>
+              <th>Betlar</th>
+              <th>Kino / Serial</th>
+              <th>Soat</th>
+              <th>Oʻrtacha baho</th>
+              <th>Ball</th>
+              <th>Kutubxona</th>
+            </tr>
+          </thead>
+          <tbody id="reytingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: BOOK ADD/EDIT -->
+  <div id="bookModal" class="modal-backdrop" data-modal="bookModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="bookModalTitle">Kitob qoʻshish</h2>
+        <button class="icon-btn" data-action="close-modal" data-target="bookModal">✕</button>
+      </div>
+      <form id="bookForm">
+        <input type="hidden" id="bookId" />
+        <div class="form-grid">
+          <div class="field form-full">
+            <label>Kitob nomi *</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="bookTitle" class="input" style="flex:1;" required placeholder="Masalan: Dyuna" />
+              <button type="button" id="searchBookWebBtn" class="btn btn-outline" data-action="search-book-web">🔍 Kitob saytidan topish</button>
+            </div>
+            <div id="bookPickerWrap" class="hidden">
+              <div id="bookPickerGrid" class="picker-grid"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Muallif *</label>
+            <input id="bookAuthor" class="input" required placeholder="Frenk Herbert" />
+          </div>
+          <div class="field">
+            <label>Janr</label>
+            <input id="bookGenre" class="input" placeholder="Ilmiy fantastika, Roman..." />
+          </div>
+
+          <div class="field">
+            <label>Yil (2026–2030)</label>
+            <select id="bookYear" class="select"></select>
+          </div>
+          <div class="field">
+            <label>Oy</label>
+            <select id="bookMonth" class="select"></select>
+          </div>
+
+          <div class="field">
+            <label>Turi</label>
+            <select id="bookType" class="select">
+              <option value="Badiiy">Badiiy</option>
+              <option value="Shaxsiy rivojlanish">Shaxsiy rivojlanish</option>
+              <option value="Ilmiy">Ilmiy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Shakli</label>
+            <select id="bookFormat" class="select">
+              <option value="qogʻoz">Qogʻoz</option>
+              <option value="audio">Audio</option>
+              <option value="elektron">Elektron</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Tili</label>
+            <select id="bookLang" class="select">
+              <option value="uzb">Oʻzbekcha (uzb)</option>
+              <option value="rus">Ruscha (rus)</option>
+              <option value="eng">Inglizcha (eng)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Betlar soni</label>
+            <input id="bookPages" class="input" type="number" min="0" placeholder="320" />
+          </div>
+
+          <div class="field">
+            <label>Baho (1 dan 10 gacha, masalan 9.5)</label>
+            <input id="bookRating" class="input" type="text" inputmode="decimal" placeholder="9.5" />
+          </div>
+          <div class="field">
+            <label>Muqova rasmi (URL yoki fayl)</label>
+            <div style="display:flex;gap:6px;">
+              <input id="bookCover" class="input" type="url" placeholder="https://..." />
+              <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;" title="Qurilmadan yuklash">
+                📁
+                <input id="bookCoverFile" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="field form-full" style="display:flex;align-items:center;gap:12px;">
+            <img id="bookCoverPreview" class="thumb hidden" alt="Muqova" />
+            <div style="font-size:0.8rem;color:var(--text-muted);">
+              Muqova topilmasa, <a id="bookExtLink" href="https://openlibrary.org" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">OpenLibrary</a> dan rasm manzilini nusxalab qoʻyishingiz mumkin.
+            </div>
+          </div>
+
+          <div class="field form-full">
+            <label>Qisqa taqriz / eslatma</label>
+            <textarea id="bookReview" class="textarea" rows="3" placeholder="Kitob haqida fikringiz..."></textarea>
+          </div>
+
+          <div class="field form-full" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="bookShareLenta" /> Lentaga taqriz sifatida ulashish
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="bookSpoiler" /> ⚠️ Spoyler bor
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-outline" data-action="close-modal" data-target="bookModal">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MOVIE ADD/EDIT -->
+  <div id="movieModal" class="modal-backdrop" data-modal="movieModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="movieModalTitle">Kino / Serial qoʻshish</h2>
+        <button class="icon-btn" data-action="close-modal" data-target="movieModal">✕</button>
+      </div>
+      <form id="movieForm">
+        <input type="hidden" id="movieId" />
+        <div class="form-grid">
+          <div class="field form-full">
+            <label>Film / Serial / Multfilm nomi *</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="movieTitle" class="input" style="flex:1;" required placeholder="Masalan: Interstellar yoki Shogun" />
+              <button type="button" id="searchMovieImdbBtn" class="btn btn-gold" data-action="search-movie-imdb">🔍 IMDb & Poster topish</button>
+            </div>
+            <div id="moviePickerWrap" class="hidden">
+              <div id="moviePickerGrid" class="picker-grid"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Turi</label>
+            <select id="movieCategory" class="select">
+              <option value="Kino">Kino</option>
+              <option value="Serial">Serial</option>
+              <option value="Multfilm">Multfilm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Rejissyor / Muallif</label>
+            <input id="movieDirector" class="input" placeholder="Christopher Nolan" />
+          </div>
+
+          <div class="field">
+            <label>Koʻrilgan yil (2026–2030)</label>
+            <select id="movieYear" class="select"></select>
+          </div>
+          <div class="field">
+            <label>Oy</label>
+            <select id="movieMonth" class="select"></select>
+          </div>
+
+          <div id="seriesCalcWrap" class="field form-full hidden" style="background:var(--bg-soft);padding:10px 12px;border-radius:10px;">
+            <label style="margin-bottom:8px;">📺 Serial davomiyligi kalkulyatori</label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input id="seriesEpisodes" class="input" type="number" min="1" style="width:110px;" placeholder="Qismlar (10)" />
+              <span>×</span>
+              <input id="seriesEpMin" class="input" type="number" min="1" style="width:120px;" placeholder="Daqiqa (50)" />
+              <button type="button" class="btn btn-outline btn-sm" data-action="calc-series-duration">Hisoblash</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Davomiyligi (daqiqa — IMDb)</label>
+            <input id="movieDuration" class="input" type="number" min="0" placeholder="148" />
+          </div>
+          <div class="field">
+            <label>IMDb reytingi</label>
+            <input id="movieImdbRating" class="input" type="text" placeholder="8.7" />
+          </div>
+
+          <div class="field">
+            <label>Chiqarilgan yili (IMDb)</label>
+            <input id="movieReleaseYear" class="input" type="number" min="1900" max="2035" placeholder="2024" />
+          </div>
+          <div class="field">
+            <label>Janr</label>
+            <input id="movieGenre" class="input" placeholder="Drama, Triller, Fantastika" />
+          </div>
+
+          <div class="field">
+            <label>Shaxsiy baho (1–10)</label>
+            <input id="movieRating" class="input" type="text" inputmode="decimal" placeholder="9.0" />
+          </div>
+          <div class="field">
+            <label>Poster rasmi (URL yoki fayl)</label>
+            <div style="display:flex;gap:6px;">
+              <input id="moviePoster" class="input" type="url" placeholder="https://..." />
+              <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;" title="Qurilmadan yuklash">
+                📁
+                <input id="moviePosterFile" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="field form-full" style="display:flex;align-items:center;gap:12px;">
+            <img id="moviePosterPreview" class="thumb hidden" alt="Poster" />
+            <div style="font-size:0.8rem;color:var(--text-muted);">
+              IMDb sahifasini ochish: <a id="movieImdbLink" href="https://www.imdb.com/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">IMDb.com</a>
+            </div>
+          </div>
+
+          <div class="field form-full">
+            <label>Qisqa taqriz / fikr</label>
+            <textarea id="movieReview" class="textarea" rows="3" placeholder="Film haqida taassurotingiz..."></textarea>
+          </div>
+
+          <div class="field form-full" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="movieShareLenta" /> Lentaga taqriz sifatida ulashish
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="movieSpoiler" /> ⚠️ Spoyler bor
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-outline" data-action="close-modal" data-target="movieModal">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW LENTA REVIEW -->
+  <div id="reviewModal" class="modal-backdrop" data-modal="reviewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Lentaga yangi taqriz</h2>
+        <button class="icon-btn" data-action="close-modal" data-target="reviewModal">✕</button>
+      </div>
+      <form id="reviewForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>Turi</label>
+            <select id="revType" class="select">
+              <option value="kitob">📚 Kitob</option>
+              <option value="kino">🎬 Kino</option>
+              <option value="serial">📺 Serial</option>
+              <option value="multfilm">🎨 Multfilm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Baho (1–10)</label>
+            <input id="revRating" class="input" type="text" inputmode="decimal" required placeholder="9.5" />
+          </div>
+          <div class="field form-full">
+            <label>Asar nomi *</label>
+            <input id="revTitle" class="input" required placeholder="Asar nomi..." />
+          </div>
+          <div class="field">
+            <label>Muallif / Rejissyor</label>
+            <input id="revCreator" class="input" placeholder="Muallif yoki rejissyor..." />
+          </div>
+          <div class="field">
+            <label>Muqova / Poster URL</label>
+            <input id="revCover" class="input" type="url" placeholder="https://..." />
+          </div>
+          <div class="field form-full">
+            <label>Taqrizingiz *</label>
+            <textarea id="revText" class="textarea" rows="4" required placeholder="Qisqa, samimiy taqriz yozing..."></textarea>
+          </div>
+          <div class="field form-full">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="revSpoiler" /> ⚠️ Spoyler himoyasini yoqish (matn xiralashtiriladi)
+            </label>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-outline" data-action="close-modal" data-target="reviewModal">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary">Lentaga joylash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMBER LIBRARY VIEWER -->
+  <div id="memberModal" class="modal-backdrop" data-modal="memberModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="memberAvatar" class="avatar" style="width:38px;height:38px;font-size:1rem;">A</span>
+          <div>
+            <h2 id="memberName" style="font-size:1.3rem;">Aʼzo kutubxonasi</h2>
+            <div id="memberStatsLine" style="font-size:0.82rem;color:var(--text-muted);"></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="close-modal" data-target="memberModal">✕</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="subtabs" style="margin:0;">
+          <button class="subtab active" data-action="member-subtab" data-mtab="books">📚 Kitoblar</button>
+          <button class="subtab" data-action="member-subtab" data-mtab="movies">🎬 Kino / Serial</button>
+        </div>
+        <select id="memberYearFilter" class="select"></select>
+      </div>
+
+      <div id="memberItemsWrap"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: POST STUDIO -->
+  <div id="studioModal" class="modal-backdrop" data-modal="studioModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2>✨ Taqrizni chiroyli postga aylantirish</h2>
+        <button class="icon-btn" data-action="close-modal" data-target="studioModal">✕</button>
+      </div>
+
+      <div class="studio-layout">
+        <div class="studio-preview-wrap">
+          <canvas id="studioCanvas" width="1080" height="1080"></canvas>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-gold" data-action="download-studio-png">⬇️ PNG yuklab olish</button>
+            <button class="btn btn-primary" data-action="copy-studio-text">📋 Telegram matnini nusxalash</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div class="form-grid">
+            <div class="field">
+              <label>Dizayn mavzusi</label>
+              <select id="studioTheme" class="select">
+                <option value="cream">Klassik Qaymoq</option>
+                <option value="dark">Tungi Kino</option>
+                <option value="gold">Oltin Nashr</option>
+                <option value="navy">Minimalist Koʻk</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Format nisbati</label>
+              <select id="studioRatio" class="select">
+                <option value="1:1">1:1 Kvadrat (Telegram / IG)</option>
+                <option value="4:5">4:5 Vertikal (Post)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Asar nomi</label>
+              <input id="studioTitle" class="input" placeholder="Asar nomi" />
+            </div>
+            <div class="field">
+              <label>Muallif / Rejissyor</label>
+              <input id="studioCreator" class="input" placeholder="Muallif" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Turi</label>
+              <select id="studioType" class="select">
+                <option value="KITOB TAQRIZI">📚 Kitob</option>
+                <option value="KINO TAQRIZI">🎬 Kino</option>
+                <option value="SERIAL TAQRIZI">📺 Serial</option>
+                <option value="MULTFILM TAQRIZI">🎨 Multfilm</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Baho (10 dan)</label>
+              <input id="studioRating" class="input" value="9.5" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Taqriz matni</label>
+            <textarea id="studioReview" class="textarea" rows="3" placeholder="Taqrizingiz..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Yoqqan iqtibos (ixtiyoriy)</label>
+            <input id="studioQuote" class="input" placeholder="«...»" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Kanal / Muallif imzosi</label>
+              <input id="studioHandle" class="input" placeholder="@mening_kanalim" />
+            </div>
+            <div class="field">
+              <label>Telegram post uslubi</label>
+              <select id="studioTextStyle" class="select">
+                <option value="estetik">Estetik kanal posti</option>
+                <option value="qisqa">Qisqa va loʻnda</option>
+                <option value="batafsil">Batafsil taqriz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <label style="margin:0;">Tayyor Telegram posti</label>
+              <button type="button" id="studioAiBtn" class="btn btn-outline btn-sm" data-action="polish-studio-ai">✨ AI bilan chiroylilash</button>
+            </div>
+            <textarea id="studioTelegramOut" class="textarea" rows="6"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIG & CONSTANTS
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDUMRd3esQxO4YPEm2Htrdcn31gD1nVTYw",
+      authDomain: "sarhisob-uz.firebaseapp.com",
+      projectId: "sarhisob-uz",
+      storageBucket: "sarhisob-uz.firebasestorage.app",
+      messagingSenderId: "863851662896",
+      appId: "1:863851662896:web:e5a0b44dada4a2a4d2e7f5",
+      measurementId: "G-H0TT0EL14X"
+    };
+
+    const YEARS = [2026, 2027, 2028, 2029, 2030];
+    const MONTHS = [
+      "yanvar", "fevral", "mart", "aprel", "may", "iyun",
+      "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"
+    ];
+
+    const BOOKS_2026_PRESET = [
+      { title: "Anomaliya", author: "Erve Le Tellye", rating: 8.5, format: "audio", type: "Badiiy", genre: "Fantastika, Roman", lang: "uzb", pages: 320, month: "yanvar", year: 2026 },
+      { title: "Talaba", author: "Tara Vestover", rating: 9, format: "audio", type: "Shaxsiy rivojlanish", genre: "Memuar, Biografiya", lang: "uzb", pages: 384, month: "yanvar", year: 2026 },
+      { title: "Boburiynoma", author: "Xayriddin Sultonov", rating: 9, format: "audio", type: "Badiiy", genre: "Tarixiy roman", lang: "uzb", pages: 416, month: "fevral", year: 2026 },
+      { title: "Pashshalar hukmdori", author: "Uilyam Golding", rating: 9, format: "qogʻoz", type: "Badiiy", genre: "Roman, Antiutopiya", lang: "uzb", pages: 272, month: "fevral", year: 2026 },
+      { title: "Oʻlik jonlar", author: "Nikolay Gogol", rating: 9, format: "audio", type: "Badiiy", genre: "Klassik roman", lang: "uzb", pages: 352, month: "mart", year: 2026 },
+      { title: "12 stul", author: "Ilya Ilf, Yevgeniy Petrov", rating: 9, format: "audio", type: "Badiiy", genre: "Hajviy roman", lang: "uzb", pages: 416, month: "mart", year: 2026 },
+      { title: "Ishonch telefoni", author: "Xayriddin Sultonov", rating: 9, format: "audio", type: "Badiiy", genre: "Hikoyalar", lang: "uzb", pages: 240, month: "aprel", year: 2026 },
+      { title: "Odamlardan tinglab hikoya", author: "Xayriddin Sultonov", rating: 8.5, format: "audio", type: "Badiiy", genre: "Hikoyalar", lang: "uzb", pages: 256, month: "aprel", year: 2026 },
+      { title: "Factfulness", author: "Hans Rosling", rating: 8, format: "audio", type: "Ilmiy", genre: "Ilmiy-ommabop", lang: "uzb", pages: 352, month: "may", year: 2026 },
+      { title: "Qatlnoma", author: "Nabijon Boqiy", rating: 10, format: "audio", type: "Ilmiy", genre: "Tarixiy-hujjatli", lang: "uzb", pages: 384, month: "may", year: 2026 },
+      { title: "Dyuna", author: "Frenk Herbert", rating: 9.5, format: "qogʻoz", type: "Badiiy", genre: "Ilmiy fantastika", lang: "uzb", pages: 704, month: "iyun", year: 2026 },
+      { title: "Behalovat avlod", author: "Jon Haidt", rating: 10, format: "qogʻoz", type: "Ilmiy", genre: "Psixologiya, Sotsiologiya", lang: "uzb", pages: 400, month: "iyul", year: 2026 },
+      { title: "Raqamli qalʼa", author: "Den Braun", rating: 8, format: "audio", type: "Badiiy", genre: "Triller", lang: "uzb", pages: 448, month: "avgust", year: 2026 },
+      { title: "Gʻaroyib voqea: Doktor Jeykl va Mister Hayd", author: "Robert Luis Stivenson", rating: 8, format: "qogʻoz", type: "Badiiy", genre: "Qissa, Gotika", lang: "uzb", pages: 128, month: "avgust", year: 2026 },
+      { title: "Tergovchi. Amirlikning oltin taxti izidan", author: "Komil Sindarov", rating: 6, format: "elektron", type: "Badiiy", genre: "Detektiv", lang: "uzb", pages: 240, month: "sentabr", year: 2026 },
+      { title: "Qirollar toʻqnashuvi", author: "Jorj Martin", rating: 9.5, format: "qogʻoz", type: "Badiiy", genre: "Fentezi", lang: "uzb", pages: 896, month: "oktabr", year: 2026 },
+      { title: "Kirka", author: "Madlen Miller", rating: 9, format: "qogʻoz", type: "Badiiy", genre: "Mifologik roman", lang: "uzb", pages: 416, month: "oktabr", year: 2026 },
+      { title: "Rita Xeyvort yoxud Shoushenkdan qochish", author: "Stiven King", rating: 9.5, format: "qogʻoz", type: "Badiiy", genre: "Qissa", lang: "uzb", pages: 160, month: "noyabr", year: 2026 },
+      { title: "Yosh vrach kundaligi", author: "Mixail Bulgakov", rating: 9, format: "qogʻoz", type: "Badiiy", genre: "Hikoyalar, Tibbiyot", lang: "uzb", pages: 224, month: "noyabr", year: 2026 },
+      { title: "Oq Bim qora quloq", author: "Gavriil Troyepolskiy", rating: 9, format: "audio", type: "Badiiy", genre: "Qissa", lang: "uzb", pages: 256, month: "dekabr", year: 2026 },
+      { title: "Doktor Moro oroli", author: "Gerbert Uells", rating: 8, format: "audio", type: "Badiiy", genre: "Ilmiy fantastika", lang: "uzb", pages: 192, month: "dekabr", year: 2026 }
+    ];
+
+    const LOCAL_KEY = "sarhisob_uz_v2_state";
+    const THEME_KEY = "sarhisob_uz_theme";
+    const HANDLE_KEY = "sarhisob_uz_handle";
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    let app = null;
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+
+    const state = {
+      user: null, // { uid, displayName, photoURL, email }
+      activeTab: "lenta",
+      activeRecTab: "ai",
+      books: [],
+      movies: [],
+      watchlist: [],
+      completed: [],
+      aiRecs: [],
+      aiInsights: null,
+      reviews: [],
+      members: [],
+      openComments: {},
+      revealedSpoilers: {},
+      activeMemberUid: null,
+      activeMemberTab: "books",
+      studioCoverUrl: "",
+      studioImgObj: null
+    };
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function uidGen(prefix = "id") {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function parseRating(val) {
+      if (val === null || val === undefined || val === "") return 0;
+      const n = parseFloat(String(val).replace(",", ".").trim());
+      if (Number.isNaN(n)) return 0;
+      return Math.max(0, Math.min(10, Math.round(n * 10) / 10));
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("uz-UZ");
+    }
+
+    function fmtHours(minutes) {
+      const m = Number(minutes || 0);
+      if (m <= 0) return "0 soat";
+      const h = Math.round((m / 60) * 10) / 10;
+      return `${h} soat`;
+    }
+
+    function normalizeBookType(t) {
+      const s = String(t || "").toLowerCase();
+      if (s.includes("rivoj")) return "Shaxsiy rivojlanish";
+      if (s.includes("ilmiy") || s.includes("non-fikshn") || s.includes("nobadiiy")) return "Ilmiy";
+      return "Badiiy";
+    }
+
+    function normalizeYear(y) {
+      const n = parseInt(y, 10);
+      return YEARS.includes(n) ? n : 2026;
+    }
+
+    function initials(name) {
+      return String(name || "A").trim().slice(0, 1).toUpperCase();
+    }
+
+    function toast(msg) {
+      const wrap = $("toastWrap");
+      if (!wrap) return;
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.books)) state.books = parsed.books.map((b) => ({ ...b, type: normalizeBookType(b.type), year: normalizeYear(b.year) }));
+        if (Array.isArray(parsed.movies)) state.movies = parsed.movies.map((m) => ({ ...m, year: normalizeYear(m.year) }));
+        if (Array.isArray(parsed.watchlist)) state.watchlist = parsed.watchlist;
+        if (Array.isArray(parsed.completed)) state.completed = parsed.completed;
+        if (Array.isArray(parsed.reviews)) state.reviews = parsed.reviews;
+      } catch (e) {
+        console.warn("Local load error:", e);
+      }
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify({
+          books: state.books,
+          movies: state.movies,
+          watchlist: state.watchlist,
+          completed: state.completed,
+          reviews: state.user ? [] : state.reviews
+        }));
+      } catch (e) {
+        console.warn("Local save error:", e);
+      }
+    }
+
+    function computeUserStats(books, movies) {
+      const bookCount = books.length;
+      const totalPages = books.reduce((s, b) => s + (parseInt(b.pages, 10) || 0), 0);
+      const movieCount = movies.length;
+      const totalMinutes = movies.reduce((s, m) => s + (parseInt(m.duration, 10) || 0), 0);
+      const rated = [...books, ...movies].map((x) => parseRating(x.rating)).filter((r) => r > 0);
+      const avgRating = rated.length ? Math.round((rated.reduce((a, b) => a + b, 0) / rated.length) * 10) / 10 : 0;
+      const score = bookCount * 10 + movieCount * 4 + Math.round(totalPages / 200) + Math.round(totalMinutes / 180);
+      return { bookCount, totalPages, movieCount, totalMinutes, avgRating, score };
+    }
+
+    let syncTimer = null;
+    function persistData() {
+      saveLocal();
+      if (!firebaseReady || !db || !state.user) {
+        renderAll();
+        return;
+      }
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        try {
+          const stats = computeUserStats(state.books, state.movies);
+          await setDoc(doc(db, "users", state.user.uid), {
+            uid: state.user.uid,
+            displayName: state.user.displayName || "Foydalanuvchi",
+            photoURL: state.user.photoURL || "",
+            books: state.books,
+            movies: state.movies,
+            watchlist: state.watchlist,
+            completed: state.completed,
+            stats,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (err) {
+          console.error("Firestore sync error:", err);
+          toast("Bulutga saqlashda xatolik (Firestore qoidalarini tekshiring).");
+        }
+      }, 350);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. FIREBASE INIT & AUTH
+    // =========================================================================
+    function initFirebase() {
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        firebaseReady = true;
+
+        // Public listeners for Lenta & Reyting
+        const revQ = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+        onSnapshot(revQ, (snap) => {
+          state.reviews = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderLenta();
+        }, (err) => {
+          console.warn("Reviews listener warning:", err.message);
+        });
+
+        onSnapshot(collection(db, "users"), (snap) => {
+          state.members = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+          renderReyting();
+        }, (err) => {
+          console.warn("Users listener warning:", err.message);
+        });
+
+        onAuthStateChanged(auth, async (fbUser) => {
+          if (fbUser) {
+            state.user = {
+              uid: fbUser.uid,
+              displayName: fbUser.displayName || "Kitobxon",
+              photoURL: fbUser.photoURL || "",
+              email: fbUser.email || ""
+            };
+            $("guestBanner")?.classList.add("hidden");
+            renderAuthArea();
+            await loadCloudUserProfile(fbUser);
+          } else {
+            state.user = null;
+            $("guestBanner")?.classList.remove("hidden");
+            renderAuthArea();
+            renderAll();
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase init fallback:", err);
+        firebaseReady = false;
+      }
+    }
+
+    async function loadCloudUserProfile(fbUser) {
+      if (!db) return;
+      try {
+        const ref = doc(db, "users", fbUser.uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const d = snap.data();
+          const cloudBooks = Array.isArray(d.books) ? d.books : [];
+          const cloudMovies = Array.isArray(d.movies) ? d.movies : [];
+          // If cloud is empty but user already added local data before signing in, migrate local to cloud
+          if (cloudBooks.length === 0 && cloudMovies.length === 0 && (state.books.length > 0 || state.movies.length > 0)) {
+            persistData();
+            toast("Mahalliy roʻyxatingiz Google akkauntingizga koʻchirildi!");
+          } else {
+            state.books = cloudBooks.map((b) => ({ ...b, type: normalizeBookType(b.type), year: normalizeYear(b.year) }));
+            state.movies = cloudMovies.map((m) => ({ ...m, year: normalizeYear(m.year) }));
+            state.watchlist = Array.isArray(d.watchlist) ? d.watchlist : [];
+            state.completed = Array.isArray(d.completed) ? d.completed : [];
+            saveLocal();
+            renderAll();
+          }
+        } else {
+          persistData();
+        }
+      } catch (err) {
+        console.error("Load cloud user error:", err);
+      }
+    }
+
+    async function loginWithGoogle() {
+      if (!firebaseReady || !auth) {
+        toast("Firebase ulanmagan.");
+        return;
+      }
+      const provider = new GoogleAuthProvider();
+      try {
+        await signInWithPopup(auth, provider);
+        toast("Xush kelibsiz!");
+      } catch (err) {
+        if (err.code === "auth/popup-blocked") {
+          await signInWithRedirect(auth, provider);
+        } else if (err.code === "auth/unauthorized-domain") {
+          toast("Firebase Console → Authentication → Authorized domains boʻlimiga ushbu sayt domenini qoʻshing.");
+        } else if (err.code !== "auth/popup-closed-by-user") {
+          toast("Kirishda xatolik: " + (err.message || err.code));
+        }
+      }
+    }
+
+    async function logoutUser() {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        toast("Tizimdan chiqildi.");
+      } catch (err) {
+        toast("Chiqishda xatolik.");
+      }
+    }
+
+    function renderAuthArea() {
+      const area = $("authArea");
+      if (!area) return;
+      if (state.user) {
+        const av = state.user.photoURL
+          ? `<img class="avatar" src="${esc(state.user.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+          : `<span class="avatar">${esc(initials(state.user.displayName))}</span>`;
+        area.innerHTML = `
+          <div class="user-chip">
+            ${av}
+            <span style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(state.user.displayName)}</span>
+            <button class="btn btn-soft btn-sm" data-action="logout" title="Chiqish">Chiqish</button>
+          </div>
+        `;
+      } else {
+        area.innerHTML = `<button class="btn btn-primary btn-sm" data-action="login-google">Google bilan kirish</button>`;
+      }
+    }
+
+    // =========================================================================
+    // 5. AI PROXY (/api/gemini) & IMAGE HELPERS
+    // =========================================================================
+    async function callGemini(prompt, jsonMode = false) {
+      const res = await fetch("/api/gemini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, jsonMode })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "AI server bilan bogʻlanib boʻlmadi.");
+      }
+      return data.text || "";
+    }
+
+    function compressImageFile(file, maxW = 280) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 6. BOOK & MOVIE WEB SEARCH (OpenLibrary, Google Books, iTunes, TVMaze, IMDb AI)
+    // =========================================================================
+    async function searchBookWeb() {
+      const q = $("bookTitle").value.trim();
+      if (!q) { toast("Avval kitob nomini yozing."); return; }
+      const btn = $("searchBookWebBtn");
+      btn.disabled = true;
+      btn.textContent = "Qidirilmoqda...";
+      const results = [];
+
+      try {
+        const [olRes, gbRes] = await Promise.allSettled([
+          fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6`).then((r) => r.json()),
+          fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=6`).then((r) => r.json())
+        ]);
+
+        if (gbRes.status === "fulfilled" && Array.isArray(gbRes.value?.items)) {
+          gbRes.value.items.forEach((item) => {
+            const v = item.volumeInfo || {};
+            const img = v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || "";
+            results.push({
+              title: v.title || q,
+              author: Array.isArray(v.authors) ? v.authors.join(", ") : "",
+              pages: v.pageCount || "",
+              genre: Array.isArray(v.categories) ? v.categories[0] : "",
+              cover: img ? img.replace(/^http:/, "https:") : ""
+            });
+          });
+        }
+
+        if (olRes.status === "fulfilled" && Array.isArray(olRes.value?.docs)) {
+          olRes.value.docs.forEach((d) => {
+            const cover = d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : "";
+            results.push({
+              title: d.title || q,
+              author: Array.isArray(d.author_name) ? d.author_name.slice(0, 2).join(", ") : "",
+              pages: d.number_of_pages_median || "",
+              genre: Array.isArray(d.subject) ? d.subject[0] : "",
+              cover
+            });
+          });
+        }
+
+        // Deduplicate by title+author, prefer with cover
+        results.sort((a, b) => (b.cover ? 1 : 0) - (a.cover ? 1 : 0));
+        const unique = results.slice(0, 8);
+        window.__bookSearchCache = unique;
+
+        $("bookExtLink").href = `https://openlibrary.org/search?q=${encodeURIComponent(q)}`;
+
+        if (!unique.length) {
+          toast("Saytlardan natija topilmadi — qoʻlda kiritishingiz mumkin.");
+          $("bookPickerWrap").classList.add("hidden");
+        } else {
+          $("bookPickerGrid").innerHTML = unique.map((item, idx) => `
+            <div class="picker-card" data-action="pick-book-result" data-idx="${idx}">
+              ${item.cover
+                ? `<img src="${esc(item.cover)}" alt="" loading="lazy" />`
+                : `<div class="thumb-placeholder" style="width:100%;height:118px;">${esc(initials(item.title))}</div>`}
+              <div class="picker-title">${esc(item.title)}</div>
+              <div class="picker-sub">${esc(item.author || "Muallif nomaʼlum")}</div>
+            </div>
+          `).join("");
+          $("bookPickerWrap").classList.remove("hidden");
+          toast(`${unique.length} ta kitob topildi — keraklisini bosing.`);
+        }
+      } catch (err) {
+        toast("Qidirishda xatolik yuz berdi.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 Kitob saytidan topish";
+      }
+    }
+
+    async function searchMovieImdb() {
+      const q = $("movieTitle").value.trim();
+      if (!q) { toast("Avval kino yoki serial nomini yozing."); return; }
+      const btn = $("searchMovieImdbBtn");
+      btn.disabled = true;
+      btn.textContent = "IMDb qidirilmoqda...";
+      $("movieImdbLink").href = `https://www.imdb.com/find/?q=${encodeURIComponent(q)}`;
+
+      const posters = [];
+      try {
+        const aiPrompt = `Return ONLY valid JSON for the movie, TV series, or animation "${q}" based on IMDb data:
+{"title":"official title","category":"Kino or Serial or Multfilm","director":"director or creator","releaseYear":2024,"durationMinutes":120,"imdbRating":"8.4","genre":"Uzbek genre e.g. Drama, Fantastika","imdbId":"tt0000000"}`;
+
+        const [aiRes, tvRes, itRes] = await Promise.allSettled([
+          callGemini(aiPrompt, true),
+          fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`).then((r) => r.json()),
+          fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=6`).then((r) => r.json())
+        ]);
+
+        if (aiRes.status === "fulfilled" && aiRes.value) {
+          try {
+            const clean = aiRes.value.replace(/```json|```/g, "").trim();
+            const info = JSON.parse(clean);
+            if (info.director && !$("movieDirector").value) $("movieDirector").value = info.director;
+            if (info.durationMinutes) $("movieDuration").value = parseInt(info.durationMinutes, 10) || "";
+            if (info.imdbRating) $("movieImdbRating").value = info.imdbRating;
+            if (info.releaseYear) $("movieReleaseYear").value = info.releaseYear;
+            if (info.genre) $("movieGenre").value = info.genre;
+            if (["Kino", "Serial", "Multfilm"].includes(info.category)) {
+              $("movieCategory").value = info.category;
+              toggleSeriesCalc();
+            }
+            if (info.imdbId && /^tt\d+/.test(info.imdbId)) {
+              $("movieImdbLink").href = `https://www.imdb.com/title/${info.imdbId}/`;
+            }
+            toast("IMDb maʼlumotlari toʻldirildi!");
+          } catch (e) {
+            console.warn("AI JSON parse skip:", e);
+          }
+        }
+
+        if (itRes.status === "fulfilled" && Array.isArray(itRes.value?.results)) {
+          itRes.value.results.forEach((m) => {
+            const img = m.artworkUrl100 ? m.artworkUrl100.replace("100x100", "400x600") : "";
+            if (img) {
+              posters.push({
+                title: m.trackName || q,
+                sub: `${m.releaseDate ? m.releaseDate.slice(0, 4) : ""} • ${m.artistName || ""}`,
+                poster: img,
+                director: m.artistName || "",
+                duration: m.trackTimeMillis ? Math.round(m.trackTimeMillis / 60000) : "",
+                releaseYear: m.releaseDate ? m.releaseDate.slice(0, 4) : ""
+              });
+            }
+          });
+        }
+
+        if (tvRes.status === "fulfilled" && Array.isArray(tvRes.value)) {
+          tvRes.value.slice(0, 5).forEach((item) => {
+            const s = item.show || {};
+            const img = s.image?.medium || s.image?.original || "";
+            if (img) {
+              posters.push({
+                title: s.name || q,
+                sub: `Serial • ${s.premiered ? s.premiered.slice(0, 4) : ""}`,
+                poster: img.replace(/^http:/, "https:"),
+                director: "",
+                duration: s.averageRuntime || s.runtime || "",
+                releaseYear: s.premiered ? s.premiered.slice(0, 4) : ""
+              });
+            }
+          });
+        }
+
+        window.__movieSearchCache = posters.slice(0, 8);
+        if (window.__movieSearchCache.length) {
+          $("moviePickerGrid").innerHTML = window.__movieSearchCache.map((p, idx) => `
+            <div class="picker-card" data-action="pick-movie-result" data-idx="${idx}">
+              <img src="${esc(p.poster)}" alt="" loading="lazy" />
+              <div class="picker-title">${esc(p.title)}</div>
+              <div class="picker-sub">${esc(p.sub)}</div>
+            </div>
+          `).join("");
+          $("moviePickerWrap").classList.remove("hidden");
+        } else {
+          $("moviePickerWrap").classList.add("hidden");
+        }
+      } catch (err) {
+        toast("Qidirishda xatolik: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 IMDb & Poster topish";
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERERS
+    // =========================================================================
+    function renderThumb(url, title, lg = false) {
+      const cls = lg ? "thumb thumb-lg" : "thumb";
+      const pcls = lg ? "thumb-placeholder thumb-lg" : "thumb-placeholder";
+      if (url) {
+        return `<img class="${cls}" src="${esc(url)}" alt="" loading="lazy" />`;
+      }
+      return `<div class="${pcls}">${esc(initials(title))}</div>`;
+    }
+
+    function bookTypeBadge(type) {
+      const t = normalizeBookType(type);
+      if (t === "Shaxsiy rivojlanish") return `<span class="badge badge-rivoj">Shaxsiy rivojlanish</span>`;
+      if (t === "Ilmiy") return `<span class="badge badge-ilmiy">Ilmiy</span>`;
+      return `<span class="badge badge-badiiy">Badiiy</span>`;
+    }
+
+    function renderLenta() {
+      const grid = $("lentaGrid");
+      if (!grid) return;
+      const q = ($("lentaSearch")?.value || "").trim().toLowerCase();
+      const flt = $("lentaFilter")?.value || "all";
+
+      const items = state.reviews.filter((r) => {
+        if (flt === "kitob" && r.type !== "kitob") return false;
+        if (flt === "kino" && r.type === "kitob") return false;
+        if (q) {
+          const hay = `${r.title} ${r.creator} ${r.userName} ${r.text}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <h3>Hozircha taqrizlar yoʻq</h3>
+          <p style="margin-top:6px;">Birinchi boʻlib oʻqigan kitobingiz yoki koʻrgan filmingiz haqida qisqa taqriz yozing!</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((r) => {
+        const likes = Array.isArray(r.likes) ? r.likes : [];
+        const comments = Array.isArray(r.comments) ? r.comments : [];
+        const likedByMe = state.user && likes.includes(state.user.uid);
+        const isMine = state.user && r.uid === state.user.uid;
+        const isRevealed = Boolean(state.revealedSpoilers[r.id]);
+        const isCommentsOpen = Boolean(state.openComments[r.id]);
+        const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleDateString("uz-UZ") : "";
+        const typeLabel = r.type === "kitob" ? "📚 Kitob" : r.type === "serial" ? "📺 Serial" : r.type === "multfilm" ? "🎨 Multfilm" : "🎬 Kino";
+
+        const av = r.userPhoto
+          ? `<img class="avatar" src="${esc(r.userPhoto)}" alt="" referrerpolicy="no-referrer" />`
+          : `<span class="avatar">${esc(initials(r.userName))}</span>`;
+
+        const textBlock = r.spoiler && !isRevealed
+          ? `<div class="spoiler-box">
+               <div class="review-text spoiler-blur">${esc(r.text)}</div>
+               <div class="spoiler-overlay" data-action="reveal-spoiler" data-id="${esc(r.id)}">⚠️ Spoyler — oʻqish uchun bosing</div>
+             </div>`
+          : `<div class="review-text">${esc(r.text)}</div>`;
+
+        return `
+          <article class="review-card">
+            <div class="review-top">
+              <div class="review-author" data-action="open-member" data-uid="${esc(r.uid || "")}">
+                ${av}
+                <div>
+                  <div class="author-name">${esc(r.userName || "Foydalanuvchi")}</div>
+                  <div class="review-date">${esc(dateStr)}</div>
+                </div>
+              </div>
+              <span class="badge badge-muted">${typeLabel}</span>
+            </div>
+
+            <div class="review-media">
+              ${renderThumb(r.coverUrl, r.title, true)}
+              <div class="review-meta">
+                <h3>${esc(r.title)}</h3>
+                ${r.creator ? `<div class="review-creator">${esc(r.creator)}</div>` : ""}
+                <div style="margin-top:6px;">
+                  <span class="badge badge-gold">⭐ ${esc(parseRating(r.rating))}/10</span>
+                </div>
+              </div>
+            </div>
+
+            ${textBlock}
+
+            <div class="review-footer">
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-soft btn-sm" data-action="like-review" data-id="${esc(r.id)}">
+                  ${likedByMe ? "❤️" : "🤍"} ${likes.length}
+                </button>
+                <button class="btn btn-soft btn-sm" data-action="toggle-comments" data-id="${esc(r.id)}">
+                  💬 ${comments.length}
+                </button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline btn-sm" data-action="open-studio-review" data-id="${esc(r.id)}">✨ Post</button>
+                ${isMine ? `<button class="btn btn-danger btn-sm" data-action="delete-review" data-id="${esc(r.id)}">🗑</button>` : ""}
+              </div>
+            </div>
+
+            ${isCommentsOpen ? `
+              <div class="comments-box">
+                ${comments.length
+                  ? comments.map((c) => `<div class="comment-item"><strong>${esc(c.userName)}:</strong> ${esc(c.text)}</div>`).join("")
+                  : `<div style="font-size:0.8rem;color:var(--text-muted);">Hozircha izoh yoʻq.</div>`}
+                <div style="display:flex;gap:6px;margin-top:4px;">
+                  <input class="input" data-comment-input="${esc(r.id)}" placeholder="Izoh yozing..." style="padding:7px 10px;font-size:0.84rem;" />
+                  <button class="btn btn-primary btn-sm" data-action="add-comment" data-id="${esc(r.id)}">Yuborish</button>
+                </div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function getFilteredBooks() {
+      const q = ($("bookSearch")?.value || "").trim().toLowerCase();
+      const y = $("bookYearFilter")?.value || "all";
+      const t = $("bookTypeFilter")?.value || "all";
+      const f = $("bookFormatFilter")?.value || "all";
+      const l = $("bookLangFilter")?.value || "all";
+
+      return state.books.filter((b) => {
+        if (y !== "all" && String(b.year) !== y) return false;
+        if (t !== "all" && normalizeBookType(b.type) !== t) return false;
+        if (f !== "all" && b.format !== f) return false;
+        if (l !== "all" && b.lang !== l) return false;
+        if (q) {
+          const hay = `${b.title} ${b.author} ${b.genre}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderBooks() {
+      const list = getFilteredBooks();
+      const totalPages = list.reduce((s, b) => s + (parseInt(b.pages, 10) || 0), 0);
+      const ratings = list.map((b) => parseRating(b.rating)).filter((r) => r > 0);
+      const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : "0";
+      const audioCount = list.filter((b) => b.format === "audio").length;
+      const paperCount = list.filter((b) => b.format === "qogʻoz").length;
+
+      $("bookStatsBar").innerHTML = `
+        <div class="stat-box"><div class="stat-label">Jami kitoblar</div><div class="stat-value">${list.length}</div><div class="stat-sub">Tanlangan filtr boʻyicha</div></div>
+        <div class="stat-box"><div class="stat-label">Jami sahifalar</div><div class="stat-value">${fmtNum(totalPages)}</div><div class="stat-sub">Oʻrtacha ${list.length ? Math.round(totalPages / list.length) : 0} bet</div></div>
+        <div class="stat-box"><div class="stat-label">Oʻrtacha baho</div><div class="stat-value">⭐ ${avg}</div><div class="stat-sub">10 ballik tizimda</div></div>
+        <div class="stat-box"><div class="stat-label">Qogʻoz / Audio</div><div class="stat-value">${paperCount} / ${audioCount}</div><div class="stat-sub">Elektron: ${list.length - paperCount - audioCount}</div></div>
+      `;
+
+      const tbody = $("booksTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:34px;color:var(--text-muted);">Kitoblar topilmadi. «+ Kitob qoʻshish» yoki «📥 2026-yilgi 21 kitob» tugmasini bosing.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((b, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${renderThumb(b.coverUrl, b.title)}</td>
+          <td><strong>${esc(b.year)}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${esc(b.month || "")}</span></td>
+          <td><strong>${esc(b.title)}</strong></td>
+          <td>${esc(b.author)}</td>
+          <td><span class="badge badge-muted">${esc(b.lang || "uzb")}</span></td>
+          <td>${bookTypeBadge(b.type)}</td>
+          <td>${esc(b.format || "qogʻoz")}</td>
+          <td>${b.pages ? fmtNum(b.pages) : "—"}</td>
+          <td>${esc(b.genre || "—")}</td>
+          <td><span class="badge badge-gold">⭐ ${esc(parseRating(b.rating))}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-outline btn-sm" data-action="open-studio-book" data-id="${esc(b.id)}" title="Postga aylantirish">✨</button>
+              <button class="btn btn-soft btn-sm" data-action="edit-book" data-id="${esc(b.id)}" title="Tahrirlash">✏️</button>
+              <button class="btn btn-danger btn-sm" data-action="delete-book" data-id="${esc(b.id)}" title="Oʻchirish">🗑</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function getFilteredMovies() {
+      const q = ($("movieSearch")?.value || "").trim().toLowerCase();
+      const y = $("movieYearFilter")?.value || "all";
+      const c = $("movieCatFilter")?.value || "all";
+
+      return state.movies.filter((m) => {
+        if (y !== "all" && String(m.year) !== y) return false;
+        if (c !== "all" && m.category !== c) return false;
+        if (q) {
+          const hay = `${m.title} ${m.director} ${m.genre}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderMovies() {
+      const list = getFilteredMovies();
+      const totalMin = list.reduce((s, m) => s + (parseInt(m.duration, 10) || 0), 0);
+      const ratings = list.map((m) => parseRating(m.rating)).filter((r) => r > 0);
+      const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : "0";
+      const kinoC = list.filter((m) => m.category === "Kino").length;
+      const serialC = list.filter((m) => m.category === "Serial").length;
+      const multC = list.filter((m) => m.category === "Multfilm").length;
+
+      $("movieStatsBar").innerHTML = `
+        <div class="stat-box"><div class="stat-label">Jami koʻrilgan</div><div class="stat-value">${list.length}</div><div class="stat-sub">Kino: ${kinoC} • Serial: ${serialC} • Mult: ${multC}</div></div>
+        <div class="stat-box"><div class="stat-label">Sarflangan vaqt</div><div class="stat-value">${fmtHours(totalMin)}</div><div class="stat-sub">${fmtNum(totalMin)} daqiqa</div></div>
+        <div class="stat-box"><div class="stat-label">Oʻrtacha baho</div><div class="stat-value">⭐ ${avg}</div><div class="stat-sub">Shaxsiy reyting</div></div>
+      `;
+
+      const tbody = $("moviesTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:34px;color:var(--text-muted);">Hozircha kino/serial qoʻshilmagan. «+ Kino qoʻshish» tugmasini bosing.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((m, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${renderThumb(m.posterUrl, m.title)}</td>
+          <td><strong>${esc(m.year)}</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">${esc(m.month || "")}</span></td>
+          <td><strong>${esc(m.title)}</strong></td>
+          <td><span class="badge badge-muted">${esc(m.category || "Kino")}</span></td>
+          <td>${esc(m.director || "—")}${m.releaseYear ? ` <span style="color:var(--text-muted);">(${esc(m.releaseYear)})</span>` : ""}</td>
+          <td>${m.duration ? `${fmtNum(m.duration)} daq` : "—"}</td>
+          <td>${m.imdbRating ? `<span class="badge badge-gold">IMDb ${esc(m.imdbRating)}</span>` : "—"}</td>
+          <td>${esc(m.genre || "—")}</td>
+          <td><span class="badge badge-gold">⭐ ${esc(parseRating(m.rating))}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-outline btn-sm" data-action="open-studio-movie" data-id="${esc(m.id)}" title="Postga aylantirish">✨</button>
+              <button class="btn btn-soft btn-sm" data-action="edit-movie" data-id="${esc(m.id)}" title="Tahrirlash">✏️</button>
+              <button class="btn btn-danger btn-sm" data-action="delete-movie" data-id="${esc(m.id)}" title="Oʻchirish">🗑</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function getSarhisobData() {
+      const y = $("sarhisobYearFilter")?.value || "all";
+      const mode = $("sarhisobModeFilter")?.value || "all";
+      const books = (mode === "movies") ? [] : state.books.filter((b) => y === "all" || String(b.year) === y);
+      const movies = (mode === "books") ? [] : state.movies.filter((m) => y === "all" || String(m.year) === y);
+      const yearLabel = y === "all" ? "2026–2030" : y;
+      return { books, movies, yearLabel, mode };
+    }
+
+    function renderSarhisob() {
+      const grid = $("sarhisobGrid");
+      if (!grid) return;
+      const { books, movies, yearLabel } = getSarhisobData();
+
+      const totalPages = books.reduce((s, b) => s + (parseInt(b.pages, 10) || 0), 0);
+      const totalMin = movies.reduce((s, m) => s + (parseInt(m.duration, 10) || 0), 0);
+      const bAvg = books.length ? (books.reduce((s, b) => s + parseRating(b.rating), 0) / books.length).toFixed(1) : "0";
+      const mAvg = movies.length ? (movies.reduce((s, m) => s + parseRating(m.rating), 0) / movies.length).toFixed(1) : "0";
+
+      const cBad = books.filter((b) => normalizeBookType(b.type) === "Badiiy").length;
+      const cRiv = books.filter((b) => normalizeBookType(b.type) === "Shaxsiy rivojlanish").length;
+      const cIlm = books.filter((b) => normalizeBookType(b.type) === "Ilmiy").length;
+      const bTot = books.length || 1;
+
+      const fPaper = books.filter((b) => b.format === "qogʻoz").length;
+      const fAudio = books.filter((b) => b.format === "audio").length;
+      const fElek = books.filter((b) => b.format === "elektron").length;
+
+      const topBooks = [...books].sort((a, b) => parseRating(b.rating) - parseRating(a.rating)).slice(0, 5);
+      const topMovies = [...movies].sort((a, b) => parseRating(b.rating) - parseRating(a.rating)).slice(0, 5);
+
+      const monthCounts = {};
+      [...books, ...movies].forEach((x) => { if (x.month) monthCounts[x.month] = (monthCounts[x.month] || 0) + 1; });
+      const topMonthEntry = Object.entries(monthCounts).sort((a, b) => b[1] - a[1])[0];
+
+      const insightsHtml = state.aiInsights
+        ? state.aiInsights.points.map((p, idx) => `
+            <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:11px 13px;">
+              <strong>${idx + 1}. ${esc(p.title)}</strong>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;">${esc(p.desc)}</p>
+            </div>
+          `).join("") + `<div style="text-align:center;font-style:italic;font-family:'Playfair Display',serif;padding:10px;border:1px solid var(--gold);border-radius:10px;">«${esc(state.aiInsights.quote)}»</div>`
+        : `<div style="text-align:center;color:var(--text-muted);padding:20px 10px;font-size:0.9rem;">Roʻyxatingiz asosida shaxsiy yil xulosalari va iqtibosni AI yordamida yarating.</div>`;
+
+      grid.innerHTML = `
+        <!-- Card 1: Muqova -->
+        <div class="info-card">
+          <div>
+            <div class="info-kicker">YILLIK SARHISOB • ${esc(yearLabel)}</div>
+            <div class="info-title">${esc(yearLabel)}: MUTOLAA VA KINO SARHISOBI</div>
+            <div class="gold-rule"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:center;">
+              <div style="background:var(--bg-soft);padding:14px;border-radius:12px;">
+                <div style="font-size:1.7rem;font-weight:800;font-family:'Playfair Display',serif;">${books.length}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Kitob • ${fmtNum(totalPages)} bet</div>
+                <div style="font-size:0.78rem;color:var(--gold);font-weight:700;margin-top:3px;">Oʻrtacha ⭐ ${bAvg}</div>
+              </div>
+              <div style="background:var(--bg-soft);padding:14px;border-radius:12px;">
+                <div style="font-size:1.7rem;font-weight:800;font-family:'Playfair Display',serif;">${movies.length}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Kino/Serial • ${fmtHours(totalMin)}</div>
+                <div style="font-size:0.78rem;color:var(--gold);font-weight:700;margin-top:3px;">Oʻrtacha ⭐ ${mAvg}</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-action="download-sarhisob-png" data-card="cover">⬇️ Muqovani PNG yuklab olish</button>
+        </div>
+
+        <!-- Card 2: Raqamlar tilga kirganda -->
+        <div class="info-card">
+          <div>
+            <div class="info-kicker">${esc(yearLabel)}-YIL SARHISOBI</div>
+            <div class="info-title">RAQAMLAR TILGA KIRGANDA</div>
+            <div class="gold-rule"></div>
+
+            <div style="margin-top:12px;">
+              <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">Kitob turlari balansi</div>
+              <div class="balance-bar">
+                ${cBad ? `<div class="balance-seg seg-badiiy" style="width:${(cBad / bTot) * 100}%">Badiiy ${Math.round((cBad / bTot) * 100)}%</div>` : ""}
+                ${cRiv ? `<div class="balance-seg seg-rivoj" style="width:${(cRiv / bTot) * 100}%">Rivoj. ${Math.round((cRiv / bTot) * 100)}%</div>` : ""}
+                ${cIlm ? `<div class="balance-seg seg-ilmiy" style="width:${(cIlm / bTot) * 100}%">Ilmiy ${Math.round((cIlm / bTot) * 100)}%</div>` : ""}
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-muted);margin-top:5px;">
+                <span>Badiiy: ${cBad}</span><span>Shaxsiy rivojlanish: ${cRiv}</span><span>Ilmiy: ${cIlm}</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center;">
+              <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:9px;">
+                <div style="font-size:1.1rem;">📖</div>
+                <div style="font-weight:700;font-size:0.9rem;">${fPaper} ta</div>
+                <div style="font-size:0.73rem;color:var(--text-muted);">Qogʻoz</div>
+              </div>
+              <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:9px;">
+                <div style="font-size:1.1rem;">🎧</div>
+                <div style="font-weight:700;font-size:0.9rem;">${fAudio} ta</div>
+                <div style="font-size:0.73rem;color:var(--text-muted);">Audio</div>
+              </div>
+              <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:9px;">
+                <div style="font-size:1.1rem;">📱</div>
+                <div style="font-weight:700;font-size:0.9rem;">${fElek} ta</div>
+                <div style="font-size:0.73rem;color:var(--text-muted);">Elektron</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;background:var(--bg-soft);padding:10px;border-radius:10px;text-align:center;font-size:0.84rem;">
+              📅 <strong>Eng mahsuldor oy:</strong> ${topMonthEntry ? `${esc(topMonthEntry[0])} (${topMonthEntry[1]} ta asar)` : "Maʼlumot kiritilmagan"}
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-action="download-sarhisob-png" data-card="stats">⬇️ Statistikani PNG yuklab olish</button>
+        </div>
+
+        <!-- Card 3: Eng ta'sirli asarlar -->
+        <div class="info-card">
+          <div>
+            <div class="info-kicker">TOP REYTING • ${esc(yearLabel)}</div>
+            <div class="info-title">ENG TAʼSIRLI ASARLAR</div>
+            <div class="gold-rule"></div>
+            <div class="top-list">
+              ${topBooks.length ? topBooks.map((b, i) => `
+                <div class="top-item">
+                  <span class="top-rank">${i + 1}</span>
+                  ${renderThumb(b.coverUrl, b.title)}
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(b.title)}</div>
+                    <div style="font-size:0.76rem;color:var(--text-muted);">${esc(b.author)}</div>
+                  </div>
+                  <span class="badge badge-gold">⭐ ${esc(parseRating(b.rating))}</span>
+                </div>
+              `).join("") : `<div style="font-size:0.85rem;color:var(--text-muted);text-align:center;">Top kitoblar hali yoʻq.</div>`}
+
+              ${topMovies.length ? `<div style="font-size:0.76rem;font-weight:700;color:var(--text-muted);margin-top:6px;">🎬 TOP KINO / SERIAL</div>` + topMovies.slice(0, 3).map((m, i) => `
+                <div class="top-item">
+                  <span class="top-rank">${i + 1}</span>
+                  ${renderThumb(m.posterUrl, m.title)}
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.title)}</div>
+                    <div style="font-size:0.76rem;color:var(--text-muted);">${esc(m.category)} • ${esc(m.director || "")}</div>
+                  </div>
+                  <span class="badge badge-gold">⭐ ${esc(parseRating(m.rating))}</span>
+                </div>
+              `).join("") : ""}
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-action="download-sarhisob-png" data-card="top">⬇️ Top-5 ni PNG yuklab olish</button>
+        </div>
+
+        <!-- Card 4: AI Yil Xulosalari -->
+        <div class="info-card">
+          <div>
+            <div class="info-kicker">AI TAHLIL • ${esc(yearLabel)}</div>
+            <div class="info-title">${esc(yearLabel)}-YIL XULOSALARI</div>
+            <div class="gold-rule"></div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+              ${insightsHtml}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="aiInsightsBtn" class="btn btn-primary btn-sm" style="flex:1;" data-action="generate-ai-insights">✨ AI xulosa yaratish</button>
+            <button class="btn btn-outline btn-sm" data-action="download-sarhisob-png" data-card="insights">⬇️ PNG</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecommendations() {
+      $("planCount").textContent = state.watchlist.length;
+      $("doneCount").textContent = state.completed.length;
+
+      // AI Recs
+      const aiEl = $("aiRecList");
+      if (!state.aiRecs.length) {
+        aiEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Didingizga mos 5 ta tavsiya olish uchun <strong>«✨ Tavsiya olish»</strong> tugmasini bosing.</div>`;
+      } else {
+        aiEl.innerHTML = state.aiRecs.map((rec, idx) => {
+          const isDone = state.completed.some((c) => c.title.toLowerCase() === rec.title.toLowerCase());
+          const inPlan = state.watchlist.some((w) => w.title.toLowerCase() === rec.title.toLowerCase());
+          const doneLabel = rec.type === "kitob" ? "✅ Oʻqiganman" : "✅ Koʻrganman";
+          return `
+            <div class="rec-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                  <span class="badge badge-muted">${rec.type === "kitob" ? "📚 Kitob" : "🎬 Kino/Serial"}</span>
+                  ${isDone ? `<span class="badge badge-ilmiy">✓ Roʻyxatda</span>` : ""}
+                </div>
+                <h3 style="margin-top:8px;font-size:1.08rem;">${esc(rec.title)}</h3>
+                <div style="font-size:0.83rem;color:var(--text-muted);">${esc(rec.creator || "")} ${rec.genre ? `• ${esc(rec.genre)}` : ""}</div>
+                <p style="font-size:0.86rem;margin-top:8px;">${esc(rec.reason || "")}</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${!isDone
+                  ? `<button class="btn btn-soft btn-sm" data-action="rec-mark-done" data-idx="${idx}">${doneLabel}</button>
+                     <button class="btn btn-outline btn-sm" data-action="rec-add-plan" data-idx="${idx}" ${inPlan ? "disabled" : ""}>${inPlan ? "📌 Rejada" : "📌 Rejaga"}</button>`
+                  : `<button class="btn btn-gold btn-sm" data-action="rec-move-rated" data-idx="${idx}">⭐ Baho berib qoʻshish</button>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Plan list
+      const planEl = $("planList");
+      if (!state.watchlist.length) {
+        planEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Reja roʻyxati boʻsh. Yuqoridan yoki AI tavsiyalardan qoʻshing.</div>`;
+      } else {
+        planEl.innerHTML = state.watchlist.map((item) => `
+          <div class="rec-card">
+            <div>
+              <span class="badge badge-muted">${item.type === "kitob" ? "📚 Kitob" : "🎬 Kino/Serial"}</span>
+              <h3 style="margin-top:8px;font-size:1.05rem;">${esc(item.title)}</h3>
+              <div style="font-size:0.83rem;color:var(--text-muted);">${esc(item.creator || "—")}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" data-action="plan-to-done" data-id="${esc(item.id)}">${item.type === "kitob" ? "✅ Oʻqidim" : "✅ Koʻrdim"}</button>
+              <button class="btn btn-gold btn-sm" data-action="plan-to-rated" data-id="${esc(item.id)}">⭐ Baholash</button>
+              <button class="btn btn-danger btn-sm" data-action="delete-plan" data-id="${esc(item.id)}">🗑</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Completed list
+      const doneEl = $("doneList");
+      const df = $("doneFilterType")?.value || "all";
+      const dList = state.completed.filter((c) => df === "all" || c.type === df);
+      if (!dList.length) {
+        doneEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">«Oʻqiganman / Koʻrganman» roʻyxati boʻsh.</div>`;
+      } else {
+        doneEl.innerHTML = dList.map((item) => `
+          <div class="rec-card">
+            <div>
+              <span class="badge badge-ilmiy">${item.type === "kitob" ? "✅ Oʻqiganman" : "✅ Koʻrganman"}</span>
+              <h3 style="margin-top:8px;font-size:1.05rem;">${esc(item.title)}</h3>
+              <div style="font-size:0.83rem;color:var(--text-muted);">${esc(item.creator || "—")}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" data-action="done-to-rated" data-id="${esc(item.id)}">⭐ Asosiy jadvalga oʻtkazish</button>
+              <button class="btn btn-danger btn-sm" data-action="delete-done" data-id="${esc(item.id)}">🗑</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function getAllMembersForReyting() {
+      const map = new Map();
+      state.members.forEach((m) => {
+        const books = Array.isArray(m.books) ? m.books : [];
+        const movies = Array.isArray(m.movies) ? m.movies : [];
+        map.set(m.uid, {
+          uid: m.uid,
+          displayName: m.displayName || "Foydalanuvchi",
+          photoURL: m.photoURL || "",
+          books,
+          movies,
+          stats: computeUserStats(books, movies)
+        });
+      });
+
+      const myUid = state.user ? state.user.uid : "local_me";
+      map.set(myUid, {
+        uid: myUid,
+        displayName: state.user ? state.user.displayName : "Siz (Mehmon)",
+        photoURL: state.user ? state.user.photoURL : "",
+        books: state.books,
+        movies: state.movies,
+        stats: computeUserStats(state.books, state.movies),
+        isMe: true
+      });
+
+      return Array.from(map.values());
+    }
+
+    function renderReyting() {
+      const members = getAllMembersForReyting();
+      const myUid = state.user ? state.user.uid : "local_me";
+
+      // Kitobxonlar chart
+      const topBooks = [...members].sort((a, b) => b.stats.bookCount - a.stats.bookCount).slice(0, 5);
+      const maxB = Math.max(1, ...topBooks.map((m) => m.stats.bookCount));
+      $("chartKitobxonlar").innerHTML = topBooks.map((m) => `
+        <div class="bar-row" data-action="open-member" data-uid="${esc(m.uid)}">
+          <div class="bar-meta">
+            <span class="bar-name">${esc(m.displayName)} ${m.uid === myUid ? `<span class="badge badge-gold">Siz</span>` : ""}</span>
+            <span>${m.stats.bookCount} kitob</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (m.stats.bookCount / maxB) * 100)}%"></div></div>
+        </div>
+      `).join("");
+
+      // Kinoman chart
+      const topMovies = [...members].sort((a, b) => b.stats.movieCount - a.stats.movieCount).slice(0, 5);
+      const maxM = Math.max(1, ...topMovies.map((m) => m.stats.movieCount));
+      $("chartKinoman").innerHTML = topMovies.map((m) => `
+        <div class="bar-row" data-action="open-member" data-uid="${esc(m.uid)}">
+          <div class="bar-meta">
+            <span class="bar-name">${esc(m.displayName)} ${m.uid === myUid ? `<span class="badge badge-gold">Siz</span>` : ""}</span>
+            <span>${m.stats.movieCount} film/serial</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (m.stats.movieCount / maxM) * 100)}%"></div></div>
+        </div>
+      `).join("");
+
+      // Leaderboard table
+      const sorted = [...members].sort((a, b) => b.stats.score - a.stats.score);
+      $("reytingTableBody").innerHTML = sorted.map((m, idx) => {
+        const isMe = m.uid === myUid;
+        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+        const av = m.photoURL
+          ? `<img class="avatar" src="${esc(m.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+          : `<span class="avatar">${esc(initials(m.displayName))}</span>`;
+        return `
+          <tr class="${isMe ? "row-highlight" : ""}" style="cursor:pointer;" data-action="open-member" data-uid="${esc(m.uid)}">
+            <td><strong>${medal}</strong></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${av}
+                <strong>${esc(m.displayName)}</strong>
+                ${isMe ? `<span class="badge badge-gold">Siz</span>` : ""}
+              </div>
+            </td>
+            <td><strong>${m.stats.bookCount}</strong></td>
+            <td>${fmtNum(m.stats.totalPages)}</td>
+            <td><strong>${m.stats.movieCount}</strong></td>
+            <td>${fmtHours(m.stats.totalMinutes)}</td>
+            <td>⭐ ${m.stats.avgRating}</td>
+            <td><span class="badge badge-badiiy">${m.stats.score} ball</span></td>
+            <td><button class="btn btn-outline btn-sm" data-action="open-member" data-uid="${esc(m.uid)}">👁 Koʻrish</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderMemberModal() {
+      const members = getAllMembersForReyting();
+      const member = members.find((m) => m.uid === state.activeMemberUid);
+      if (!member) return;
+
+      $("memberName").textContent = member.displayName;
+      $("memberAvatar").textContent = initials(member.displayName);
+      $("memberStatsLine").textContent = `${member.stats.bookCount} kitob (${fmtNum(member.stats.totalPages)} bet) • ${member.stats.movieCount} kino/serial (${fmtHours(member.stats.totalMinutes)}) • Oʻrtacha ⭐ ${member.stats.avgRating}`;
+
+      const y = $("memberYearFilter").value || "all";
+      const wrap = $("memberItemsWrap");
+      const items = state.activeMemberTab === "books"
+        ? member.books.filter((b) => y === "all" || String(b.year) === y)
+        : member.movies.filter((m) => y === "all" || String(m.year) === y);
+
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty-state">Tanlangan yil boʻyicha yozuvlar yoʻq.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `<div class="rec-grid">` + items.map((x) => {
+        const isBook = state.activeMemberTab === "books";
+        const typeKey = isBook ? "kitob" : "kino";
+        const creator = isBook ? x.author : x.director;
+        const img = isBook ? x.coverUrl : x.posterUrl;
+        return `
+          <div class="rec-card">
+            <div style="display:flex;gap:11px;align-items:flex-start;">
+              ${renderThumb(img, x.title)}
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;font-size:0.94rem;">${esc(x.title)}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">${esc(creator || "—")} • ${esc(x.year || 2026)}</div>
+                <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;">
+                  <span class="badge badge-gold">⭐ ${esc(parseRating(x.rating))}/10</span>
+                  ${isBook ? bookTypeBadge(x.type) : `<span class="badge badge-muted">${esc(x.category || "Kino")}</span>`}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" data-action="member-add-plan" data-type="${typeKey}" data-title="${esc(x.title)}" data-creator="${esc(creator || "")}">📌 Rejaga</button>
+              <button class="btn btn-soft btn-sm" data-action="member-add-done" data-type="${typeKey}" data-title="${esc(x.title)}" data-creator="${esc(creator || "")}">${isBook ? "✅ Oʻqiganman" : "✅ Koʻrganman"}</button>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    // =========================================================================
+    // 8. CANVAS GENERATORS (CORS-PROOF PNG EXPORTS FOR POST STUDIO & SARHISOB)
+    // =========================================================================
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 10) {
+      const words = String(text || "").split(/\s+/);
+      let line = "";
+      let lines = 0;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines++;
+          if (lines >= maxLines) {
+            ctx.fillText(line + "…", x, y);
+            return y + lineHeight;
+          }
+          ctx.fillText(line, x, y);
+          line = words[i];
+          y += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    function drawStudioCanvas() {
+      const canvas = $("studioCanvas");
+      if (!canvas) return;
+      const ratio = $("studioRatio").value;
+      const W = 1080;
+      const H = ratio === "4:5" ? 1350 : 1080;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const themes = {
+        cream: { bg: "#FAF7F2", card: "#FFFFFF", text: "#14213D", muted: "#5C677D", accent: "#C9A227", border: "#E6DFD3" },
+        dark: { bg: "#0F141E", card: "#182030", text: "#F1EFEA", muted: "#9AA6BC", accent: "#E0B843", border: "#2A3548" },
+        gold: { bg: "#1B1610", card: "#272017", text: "#FDF8EC", muted: "#C9B99B", accent: "#E5B94C", border: "#473A26" },
+        navy: { bg: "#0D1B36", card: "#14264A", text: "#FFFFFF", muted: "#A6B7D4", accent: "#F2C94C", border: "#253D6E" }
+      };
+      const t = themes[$("studioTheme").value] || themes.cream;
+
+      // Background
+      ctx.fillStyle = t.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Decorative double frame
+      ctx.strokeStyle = t.accent;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
+      ctx.globalAlpha = 1;
+
+      // Header kicker
+      const typeText = $("studioType").value || "KITOB TAQRIZI";
+      ctx.fillStyle = t.accent;
+      ctx.font = "700 26px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`—  ${typeText}  —`, W / 2, 125);
+
+      // Stylized Cover + Title Header
+      const title = $("studioTitle").value.trim() || "Asar nomi";
+      const creator = $("studioCreator").value.trim() || "";
+      const rating = $("studioRating").value.trim() || "9.5";
+      const review = $("studioReview").value.trim() || "Taqriz matningiz shu yerda koʻrinadi...";
+      const quote = $("studioQuote").value.trim();
+      const handle = $("studioHandle").value.trim() || "@sarhisob_uz";
+
+      let curY = 175;
+
+      // Draw typographic emblem/cover box on left & info on right
+      const boxX = 95, boxY = curY, boxW = 210, boxH = 295;
+      ctx.fillStyle = t.card;
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = t.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      let drewImg = false;
+      if (state.studioImgObj && state.studioImgObj.complete && state.studioImgObj.naturalWidth > 0) {
+        try {
+          ctx.drawImage(state.studioImgObj, boxX, boxY, boxW, boxH);
+          drewImg = true;
+        } catch (e) {
+          drewImg = false;
+        }
+      }
+      if (!drewImg) {
+        ctx.fillStyle = "#14213D";
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.strokeStyle = t.accent;
+        ctx.strokeRect(boxX + 12, boxY + 12, boxW - 24, boxH - 24);
+        ctx.fillStyle = t.accent;
+        ctx.font = "800 84px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText(initials(title), boxX + boxW / 2, boxY + 160);
+        ctx.font = "600 18px Inter, sans-serif";
+        ctx.fillStyle = "#E6DFD3";
+        ctx.fillText("SARHISOB", boxX + boxW / 2, boxY + 235);
+      }
+
+      // Title & Creator on right
+      const infoX = 345;
+      const infoW = W - infoX - 95;
+      ctx.textAlign = "left";
+      ctx.fillStyle = t.text;
+      ctx.font = "700 46px Georgia, serif";
+      let ty = wrapText(ctx, title, infoX, boxY + 52, infoW, 56, 3);
+
+      if (creator) {
+        ctx.fillStyle = t.muted;
+        ctx.font = "500 28px Inter, sans-serif";
+        ty = wrapText(ctx, creator, infoX, ty + 14, infoW, 36, 2);
+      }
+
+      // Gold Rating pill
+      const pillY = Math.max(ty + 22, boxY + 205);
+      ctx.fillStyle = t.accent;
+      ctx.fillRect(infoX, pillY, 225, 62);
+      ctx.fillStyle = "#14213D";
+      ctx.font = "800 32px Inter, sans-serif";
+      ctx.fillText(`★  ${rating} / 10`, infoX + 24, pillY + 42);
+
+      // Divider
+      curY = boxY + boxH + 48;
+      ctx.strokeStyle = t.border;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(95, curY);
+      ctx.lineTo(W - 95, curY);
+      ctx.stroke();
+
+      // Review body
+      curY += 54;
+      ctx.fillStyle = t.text;
+      ctx.font = "400 31px Inter, sans-serif";
+      const maxLines = ratio === "4:5" ? 11 : 7;
+      curY = wrapText(ctx, review, 95, curY, W - 190, 44, maxLines);
+
+      // Optional quote box
+      if (quote) {
+        const qY = Math.min(curY + 24, H - 230);
+        ctx.fillStyle = t.card;
+        ctx.fillRect(95, qY, W - 190, 108);
+        ctx.fillStyle = t.accent;
+        ctx.fillRect(95, qY, 8, 108);
+        ctx.fillStyle = t.text;
+        ctx.font = "italic 500 26px Georgia, serif";
+        wrapText(ctx, `«${quote}»`, 125, qY + 42, W - 245, 36, 2);
+      }
+
+      // Footer signature
+      ctx.fillStyle = t.muted;
+      ctx.font = "600 25px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(handle, W / 2, H - 82);
+    }
+
+    function updateStudioTelegramText() {
+      const title = $("studioTitle").value.trim() || "Asar nomi";
+      const creator = $("studioCreator").value.trim();
+      const rating = $("studioRating").value.trim() || "9.5";
+      const review = $("studioReview").value.trim();
+      const quote = $("studioQuote").value.trim();
+      const handle = $("studioHandle").value.trim() || "@sarhisob_uz";
+      const style = $("studioTextStyle").value;
+      const isBook = $("studioType").value.includes("KITOB");
+      const icon = isBook ? "📚" : "🎬";
+
+      let out = "";
+      if (style === "qisqa") {
+        out = `${icon} ${title}${creator ? ` — ${creator}` : ""}\n⭐ Baho: ${rating}/10\n\n${review || "Qisqa taassurot..."}\n\n${handle}`;
+      } else if (style === "batafsil") {
+        out = `${icon} ${title.toUpperCase()}\n${creator ? `✍️ Muallif: ${creator}\n` : ""}⭐ Shaxsiy baho: ${rating} / 10\n\n📝 Taqriz:\n${review || "..."}\n${quote ? `\n💬 Yoqqan iqtibos:\n«${quote}»\n` : ""}\n#${isBook ? "mutolaa #kitobtaqriz" : "kino #kinotaqriz"} #sarhisob\n${handle}`;
+      } else {
+        out = `— ${$("studioType").value} —\n\n${icon} «${title}»${creator ? ` (${creator})` : ""}\n\n${review || "..."}\n${quote ? `\n❝ ${quote} ❞\n` : ""}\n★ Baho: ${rating} / 10\n\n👉 ${handle}`;
+      }
+      $("studioTelegramOut").value = out;
+    }
+
+    function openStudio(payload) {
+      $("studioTitle").value = payload.title || "";
+      $("studioCreator").value = payload.creator || "";
+      $("studioRating").value = payload.rating || "9.0";
+      $("studioReview").value = payload.review || "";
+      $("studioQuote").value = "";
+      $("studioType").value = payload.typeLabel || "KITOB TAQRIZI";
+      $("studioHandle").value = localStorage.getItem(HANDLE_KEY) || "@sarhisob_uz";
+
+      state.studioCoverUrl = payload.coverUrl || "";
+      state.studioImgObj = null;
+
+      if (state.studioCoverUrl) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => { state.studioImgObj = img; drawStudioCanvas(); };
+        img.onerror = () => { state.studioImgObj = null; drawStudioCanvas(); };
+        img.src = state.studioCoverUrl;
+      }
+
+      openModal("studioModal");
+      drawStudioCanvas();
+      updateStudioTelegramText();
+    }
+
+    function downloadSarhisobPng(cardType) {
+      const { books, movies, yearLabel } = getSarhisobData();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1080;
+      const ctx = canvas.getContext("2d");
+
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const bg = dark ? "#0F141E" : "#FAF7F2";
+      const cardBg = dark ? "#182030" : "#FFFFFF";
+      const fg = dark ? "#F1EFEA" : "#14213D";
+      const muted = dark ? "#9AA6BC" : "#5C677D";
+      const gold = dark ? "#E0B843" : "#C9A227";
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1080);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 46, 988, 988);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = gold;
+      ctx.font = "700 26px Inter, sans-serif";
+
+      if (cardType === "cover") {
+        const pages = books.reduce((s, b) => s + (parseInt(b.pages, 10) || 0), 0);
+        const mins = movies.reduce((s, m) => s + (parseInt(m.duration, 10) || 0), 0);
+        ctx.fillText(`YILLIK KITOBXONLIK VA KINO TAHLILI • ${yearLabel}`, 540, 210);
+        ctx.fillStyle = fg;
+        ctx.font = "800 84px Georgia, serif";
+        ctx.fillText(`${yearLabel}: MUTOLAA`, 540, 355);
+        ctx.fillText(`VA KINO SARHISOBI`, 540, 455);
+        ctx.fillStyle = gold;
+        ctx.fillRect(360, 505, 360, 4);
+        ctx.fillStyle = fg;
+        ctx.font = "700 40px Inter, sans-serif";
+        ctx.fillText(`${books.length} TA KITOB  •  ${fmtNum(pages)} SAHIFA`, 540, 610);
+        ctx.fillText(`${movies.length} TA KINO/SERIAL  •  ${fmtHours(mins).toUpperCase()}`, 540, 680);
+      } else if (cardType === "stats") {
+        ctx.fillText(`—  ${yearLabel}-YIL SARHISOBI  —`, 540, 130);
+        ctx.fillStyle = fg;
+        ctx.font = "800 62px Georgia, serif";
+        ctx.fillText("RAQAMLAR TILGA KIRGANDA", 540, 215);
+
+        const cBad = books.filter((b) => normalizeBookType(b.type) === "Badiiy").length;
+        const cRiv = books.filter((b) => normalizeBookType(b.type) === "Shaxsiy rivojlanish").length;
+        const cIlm = books.filter((b) => normalizeBookType(b.type) === "Ilmiy").length;
+        const bTot = books.length || 1;
+
+        ctx.fillStyle = cardBg;
+        ctx.fillRect(100, 290, 880, 160);
+        ctx.fillStyle = fg;
+        ctx.font = "700 30px Inter, sans-serif";
+        ctx.fillText("Kitob turlari balansi", 540, 340);
+
+        const bx = 140, bw = 800, bh = 54, by = 370;
+        const w1 = (cBad / bTot) * bw;
+        const w2 = (cRiv / bTot) * bw;
+        const w3 = bw - w1 - w2;
+        ctx.fillStyle = "#14213D"; ctx.fillRect(bx, by, w1, bh);
+        ctx.fillStyle = "#B85D3B"; ctx.fillRect(bx + w1, by, w2, bh);
+        ctx.fillStyle = "#1F7A6E"; ctx.fillRect(bx + w1 + w2, by, w3, bh);
+
+        ctx.fillStyle = muted;
+        ctx.font = "600 24px Inter, sans-serif";
+        ctx.fillText(`Badiiy: ${cBad}   •   Shaxsiy rivojlanish: ${cRiv}   •   Ilmiy: ${cIlm}`, 540, 500);
+
+        const fP = books.filter((b) => b.format === "qogʻoz").length;
+        const fA = books.filter((b) => b.format === "audio").length;
+        const fE = books.filter((b) => b.format === "elektron").length;
+        ctx.fillStyle = fg;
+        ctx.font = "700 32px Inter, sans-serif";
+        ctx.fillText("Mutolaa formatlari", 540, 610);
+        ctx.font = "600 28px Inter, sans-serif";
+        ctx.fillText(`📖 Qogʻoz: ${fP} ta      🎧 Audio: ${fA} ta      📱 Elektron: ${fE} ta`, 540, 680);
+
+        const mins = movies.reduce((s, m) => s + (parseInt(m.duration, 10) || 0), 0);
+        ctx.fillText(`🎬 Kino/Serial: ${movies.length} ta (${fmtHours(mins)})`, 540, 790);
+      } else if (cardType === "top") {
+        ctx.fillText(`—  TOP REYTING • ${yearLabel}  —`, 540, 125);
+        ctx.fillStyle = fg;
+        ctx.font = "800 58px Georgia, serif";
+        ctx.fillText("ENG TAʼSIRLI ASARLAR", 540, 205);
+
+        const top = [...books].sort((a, b) => parseRating(b.rating) - parseRating(a.rating)).slice(0, 5);
+        ctx.textAlign = "left";
+        let y = 300;
+        top.forEach((b, i) => {
+          ctx.fillStyle = cardBg;
+          ctx.fillRect(100, y - 48, 880, 108);
+          ctx.fillStyle = gold;
+          ctx.font = "800 34px Inter, sans-serif";
+          ctx.fillText(`${i + 1}.`, 128, y + 6);
+          ctx.fillStyle = fg;
+          ctx.font = "700 32px Georgia, serif";
+          ctx.fillText(String(b.title).slice(0, 38), 185, y);
+          ctx.fillStyle = muted;
+          ctx.font = "500 24px Inter, sans-serif";
+          ctx.fillText(`${b.author}  •  ★ ${parseRating(b.rating)}/10`, 185, y + 38);
+          y += 130;
+        });
+      } else {
+        ctx.fillText(`—  YIL SARHISOBI • ${yearLabel}  —`, 540, 125);
+        ctx.fillStyle = fg;
+        ctx.font = "800 60px Georgia, serif";
+        ctx.fillText(`${yearLabel}-YIL XULOSALARI`, 540, 210);
+        const pts = state.aiInsights?.points || [
+          { title: "Barqaror mutolaa", desc: `Jami ${books.length} ta kitob va ${movies.length} ta kino/serial bilan mazmunli yil.` }
+        ];
+        ctx.textAlign = "left";
+        let y = 310;
+        pts.slice(0, 3).forEach((p, idx) => {
+          ctx.fillStyle = cardBg;
+          ctx.fillRect(100, y - 42, 880, 165);
+          ctx.fillStyle = fg;
+          ctx.font = "700 30px Georgia, serif";
+          ctx.fillText(`${idx + 1}. ${p.title}`, 130, y + 2);
+          ctx.fillStyle = muted;
+          ctx.font = "400 24px Inter, sans-serif";
+          wrapText(ctx, p.desc, 130, y + 46, 820, 34, 3);
+          y += 190;
+        });
+        ctx.textAlign = "center";
+        ctx.fillStyle = gold;
+        ctx.font = "italic 600 30px Georgia, serif";
+        ctx.fillText(`«${state.aiInsights?.quote || "Mutolaa — fikrlash va dunyoni anglash vositasi."}»`, 540, 955);
+      }
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = muted;
+      ctx.font = "600 22px Inter, sans-serif";
+      ctx.fillText("Sarhisob — Kitob va Kino Kundaligi", 540, 1015);
+
+      const link = document.createElement("a");
+      link.download = `sarhisob-${cardType}-${yearLabel}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      toast("PNG rasm yuklab olindi!");
+    }
+
+    // =========================================================================
+    // 9. MODALS & FORMS
+    // =========================================================================
+    function openModal(id) {
+      $(id)?.classList.add("open");
+    }
+
+    function closeModal(id) {
+      $(id)?.classList.remove("open");
+    }
+
+    function toggleSeriesCalc() {
+      const wrap = $("seriesCalcWrap");
+      if (!wrap) return;
+      wrap.classList.toggle("hidden", $("movieCategory").value !== "Serial");
+    }
+
+    function openBookModal(book = null, preset = null) {
+      $("bookForm").reset();
+      $("bookPickerWrap").classList.add("hidden");
+      $("bookCoverPreview").classList.add("hidden");
+
+      if (book) {
+        $("bookModalTitle").textContent = "Kitobni tahrirlash";
+        $("bookId").value = book.id;
+        $("bookTitle").value = book.title || "";
+        $("bookAuthor").value = book.author || "";
+        $("bookGenre").value = book.genre || "";
+        $("bookYear").value = normalizeYear(book.year);
+        $("bookMonth").value = book.month || "yanvar";
+        $("bookType").value = normalizeBookType(book.type);
+        $("bookFormat").value = book.format || "qogʻoz";
+        $("bookLang").value = book.lang || "uzb";
+        $("bookPages").value = book.pages || "";
+        $("bookRating").value = book.rating || "";
+        $("bookCover").value = book.coverUrl || "";
+        $("bookReview").value = book.review || "";
+        if (book.coverUrl) {
+          $("bookCoverPreview").src = book.coverUrl;
+          $("bookCoverPreview").classList.remove("hidden");
+        }
+      } else {
+        $("bookModalTitle").textContent = "Kitob qoʻshish";
+        $("bookId").value = "";
+        $("bookYear").value = "2026";
+        $("bookMonth").value = MONTHS[new Date().getMonth()] || "yanvar";
+        if (preset) {
+          $("bookTitle").value = preset.title || "";
+          $("bookAuthor").value = preset.creator || "";
+        }
+      }
+      openModal("bookModal");
+    }
+
+    function openMovieModal(movie = null, preset = null) {
+      $("movieForm").reset();
+      $("moviePickerWrap").classList.add("hidden");
+      $("moviePosterPreview").classList.add("hidden");
+
+      if (movie) {
+        $("movieModalTitle").textContent = "Kino / Serialni tahrirlash";
+        $("movieId").value = movie.id;
+        $("movieTitle").value = movie.title || "";
+        $("movieCategory").value = movie.category || "Kino";
+        $("movieDirector").value = movie.director || "";
+        $("movieYear").value = normalizeYear(movie.year);
+        $("movieMonth").value = movie.month || "yanvar";
+        $("movieDuration").value = movie.duration || "";
+        $("movieImdbRating").value = movie.imdbRating || "";
+        $("movieReleaseYear").value = movie.releaseYear || "";
+        $("movieGenre").value = movie.genre || "";
+        $("movieRating").value = movie.rating || "";
+        $("moviePoster").value = movie.posterUrl || "";
+        $("movieReview").value = movie.review || "";
+        if (movie.posterUrl) {
+          $("moviePosterPreview").src = movie.posterUrl;
+          $("moviePosterPreview").classList.remove("hidden");
+        }
+      } else {
+        $("movieModalTitle").textContent = "Kino / Serial qoʻshish";
+        $("movieId").value = "";
+        $("movieYear").value = "2026";
+        $("movieMonth").value = MONTHS[new Date().getMonth()] || "yanvar";
+        if (preset) {
+          $("movieTitle").value = preset.title || "";
+          $("movieDirector").value = preset.creator || "";
+        }
+      }
+      toggleSeriesCalc();
+      openModal("movieModal");
+    }
+
+    async function publishReviewToLenta(payload) {
+      const reviewDoc = {
+        uid: state.user ? state.user.uid : "local_me",
+        userName: state.user ? state.user.displayName : "Siz (Mehmon)",
+        userPhoto: state.user ? state.user.photoURL : "",
+        type: payload.type || "kitob",
+        title: payload.title,
+        creator: payload.creator || "",
+        rating: parseRating(payload.rating),
+        coverUrl: payload.coverUrl || "",
+        text: payload.text,
+        spoiler: Boolean(payload.spoiler),
+        likes: [],
+        comments: [],
+        createdAt: Date.now()
+      };
+
+      if (firebaseReady && db && state.user) {
+        try {
+          await addDoc(collection(db, "reviews"), reviewDoc);
+          toast("Taqriz Lentaga joylandi!");
+        } catch (err) {
+          toast("Lentaga joylashda xatolik: " + err.message);
+        }
+      } else {
+        state.reviews.unshift({ id: uidGen("rev"), ...reviewDoc });
+        saveLocal();
+        renderLenta();
+        toast("Taqriz mahalliy Lentaga qoʻshildi (hamma koʻrishi uchun Google bilan kiring).");
+      }
+    }
+
+    // =========================================================================
+    // 10. EVENT DELEGATION & LISTENERS
+    // =========================================================================
+    function populateSelects() {
+      const yearOptsAll = `<option value="all">Barcha yillar (2026–2030)</option>` + YEARS.map((y) => `<option value="${y}">${y}-yil</option>`).join("");
+      const yearOptsSingle = YEARS.map((y) => `<option value="${y}">${y}</option>`).join("");
+      const monthOpts = MONTHS.map((m) => `<option value="${m}">${m}</option>`).join("");
+
+      ["bookYearFilter", "movieYearFilter", "sarhisobYearFilter", "memberYearFilter"].forEach((id) => {
+        if ($(id)) $(id).innerHTML = yearOptsAll;
+      });
+      ["bookYear", "movieYear"].forEach((id) => {
+        if ($(id)) $(id).innerHTML = yearOptsSingle;
+      });
+      ["bookMonth", "movieMonth"].forEach((id) => {
+        if ($(id)) $(id).innerHTML = monthOpts;
+      });
+    }
+
+    function exportCsv(filename, headers, rows) {
+      const escCsv = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const csv = "\uFEFF" + [headers.map(escCsv).join(","), ...rows.map((r) => r.map(escCsv).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function renderAll() {
+      renderLenta();
+      renderBooks();
+      renderMovies();
+      renderSarhisob();
+      renderRecommendations();
+      renderReyting();
+    }
+
+    document.addEventListener("click", async (e) => {
+      const el = e.target.closest("[data-action]");
+      if (!el) {
+        if (e.target.classList.contains("modal-backdrop")) {
+          e.target.classList.remove("open");
+        }
+        return;
+      }
+
+      const action = el.dataset.action;
+
+      if (action === "switch-tab") {
+        const tab = el.dataset.tab;
+        state.activeTab = tab;
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tab));
+        document.querySelectorAll(".section").forEach((s) => s.classList.toggle("active", s.id === `sec-${tab}`));
+        renderAll();
+      } else if (action === "toggle-theme") {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem(THEME_KEY, cur);
+        $("themeToggleBtn").textContent = cur === "dark" ? "☀️" : "🌙";
+      } else if (action === "login-google") {
+        await loginWithGoogle();
+      } else if (action === "logout") {
+        await logoutUser();
+      } else if (action === "close-modal") {
+        closeModal(el.dataset.target);
+      } else if (action === "open-book-modal") {
+        openBookModal();
+      } else if (action === "edit-book") {
+        const b = state.books.find((x) => x.id === el.dataset.id);
+        if (b) openBookModal(b);
+      } else if (action === "delete-book") {
+        if (confirm("Ushbu kitobni oʻchirmoqchimisiz?")) {
+          state.books = state.books.filter((x) => x.id !== el.dataset.id);
+          persistData();
+          toast("Kitob oʻchirildi.");
+        }
+      } else if (action === "import-2026-books") {
+        let added = 0;
+        BOOKS_2026_PRESET.forEach((p) => {
+          const exists = state.books.some((b) => b.title.toLowerCase() === p.title.toLowerCase() && String(b.year) === "2026");
+          if (!exists) {
+            state.books.push({ id: uidGen("bk"), coverUrl: "", review: "", ...p });
+            added++;
+          }
+        });
+        persistData();
+        toast(added ? `${added} ta 2026-yilgi kitob yuklandi!` : "2026-yilgi barcha 21 kitob allaqachon roʻyxatda bor.");
+      } else if (action === "export-books-csv") {
+        const rows = getFilteredBooks().map((b, i) => [i + 1, b.year, b.month, b.title, b.author, b.lang, b.type, b.format, b.pages, b.genre, b.rating]);
+        exportCsv("sarhisob-kitoblar.csv", ["№", "Yil", "Oy", "Kitob nomi", "Muallif", "Tili", "Turi", "Shakli", "Betlar", "Janr", "Baho"], rows);
+      } else if (action === "search-book-web") {
+        await searchBookWeb();
+      } else if (action === "pick-book-result") {
+        const item = (window.__bookSearchCache || [])[parseInt(el.dataset.idx, 10)];
+        if (item) {
+          if (item.author) $("bookAuthor").value = item.author;
+          if (item.pages) $("bookPages").value = item.pages;
+          if (item.genre) $("bookGenre").value = item.genre;
+          if (item.cover) {
+            $("bookCover").value = item.cover;
+            $("bookCoverPreview").src = item.cover;
+            $("bookCoverPreview").classList.remove("hidden");
+          }
+          $("bookPickerWrap").classList.add("hidden");
+          toast("Kitob maʼlumotlari va muqova tanlandi!");
+        }
+      } else if (action === "open-movie-modal") {
+        openMovieModal();
+      } else if (action === "edit-movie") {
+        const m = state.movies.find((x) => x.id === el.dataset.id);
+        if (m) openMovieModal(m);
+      } else if (action === "delete-movie") {
+        if (confirm("Ushbu film/serialni oʻchirmoqchimisiz?")) {
+          state.movies = state.movies.filter((x) => x.id !== el.dataset.id);
+          persistData();
+          toast("Oʻchirildi.");
+        }
+      } else if (action === "export-movies-csv") {
+        const rows = getFilteredMovies().map((m, i) => [i + 1, m.year, m.month, m.title, m.category, m.director, m.releaseYear, m.duration, m.imdbRating, m.genre, m.rating]);
+        exportCsv("sarhisob-kino.csv", ["№", "Yil", "Oy", "Nomi", "Turi", "Rejissyor", "Chiqarilgan yil", "Daqiqa", "IMDb", "Janr", "Baho"], rows);
+      } else if (action === "search-movie-imdb") {
+        await searchMovieImdb();
+      } else if (action === "pick-movie-result") {
+        const p = (window.__movieSearchCache || [])[parseInt(el.dataset.idx, 10)];
+        if (p) {
+          $("moviePoster").value = p.poster;
+          $("moviePosterPreview").src = p.poster;
+          $("moviePosterPreview").classList.remove("hidden");
+          if (p.director && !$("movieDirector").value) $("movieDirector").value = p.director;
+          if (p.duration && !$("movieDuration").value) $("movieDuration").value = p.duration;
+          if (p.releaseYear && !$("movieReleaseYear").value) $("movieReleaseYear").value = p.releaseYear;
+          $("moviePickerWrap").classList.add("hidden");
+          toast("Poster tanlandi!");
+        }
+      } else if (action === "calc-series-duration") {
+        const ep = parseInt($("seriesEpisodes").value, 10) || 0;
+        const mn = parseInt($("seriesEpMin").value, 10) || 0;
+        if (ep > 0 && mn > 0) {
+          $("movieDuration").value = ep * mn;
+          toast(`Jami davomiylik: ${ep * mn} daqiqa (${fmtHours(ep * mn)})`);
+        }
+      } else if (action === "open-review-modal") {
+        $("reviewForm").reset();
+        openModal("reviewModal");
+      } else if (action === "reveal-spoiler") {
+        state.revealedSpoilers[el.dataset.id] = true;
+        renderLenta();
+      } else if (action === "toggle-comments") {
+        state.openComments[el.dataset.id] = !state.openComments[el.dataset.id];
+        renderLenta();
+      } else if (action === "like-review") {
+        const rev = state.reviews.find((r) => r.id === el.dataset.id);
+        if (!rev) return;
+        if (!state.user && firebaseReady) { toast("Layk bosish uchun Google bilan kiring."); return; }
+        const uid = state.user ? state.user.uid : "local_me";
+        const likes = Array.isArray(rev.likes) ? [...rev.likes] : [];
+        const idx = likes.indexOf(uid);
+        if (idx >= 0) likes.splice(idx, 1); else likes.push(uid);
+        if (firebaseReady && db && state.user) {
+          try { await updateDoc(doc(db, "reviews", rev.id), { likes }); } catch (err) { toast("Xatolik: " + err.message); }
+        } else {
+          rev.likes = likes;
+          saveLocal();
+          renderLenta();
+        }
+      } else if (action === "add-comment") {
+        const id = el.dataset.id;
+        const input = document.querySelector(`[data-comment-input="${id}"]`);
+        const text = input ? input.value.trim() : "";
+        if (!text) return;
+        if (!state.user && firebaseReady) { toast("Izoh yozish uchun Google bilan kiring."); return; }
+        const rev = state.reviews.find((r) => r.id === id);
+        if (!rev) return;
+        const comments = Array.isArray(rev.comments) ? [...rev.comments] : [];
+        comments.push({
+          id: uidGen("cm"),
+          uid: state.user ? state.user.uid : "local_me",
+          userName: state.user ? state.user.displayName : "Mehmon",
+          text,
+          createdAt: Date.now()
+        });
+        if (firebaseReady && db && state.user) {
+          try { await updateDoc(doc(db, "reviews", rev.id), { comments }); } catch (err) { toast("Izoh yuborishda xatolik."); }
+        } else {
+          rev.comments = comments;
+          saveLocal();
+          renderLenta();
+        }
+      } else if (action === "delete-review") {
+        if (!confirm("Taqrizni oʻchirmoqchimisiz?")) return;
+        if (firebaseReady && db && state.user) {
+          try { await deleteDoc(doc(db, "reviews", el.dataset.id)); toast("Taqriz oʻchirildi."); } catch (err) { toast("Xatolik."); }
+        } else {
+          state.reviews = state.reviews.filter((r) => r.id !== el.dataset.id);
+          saveLocal();
+          renderLenta();
+        }
+      } else if (action === "copy-telegram-summary") {
+        const { books, movies, yearLabel } = getSarhisobData();
+        const pages = books.reduce((s, b) => s + (parseInt(b.pages, 10) || 0), 0);
+        const mins = movies.reduce((s, m) => s + (parseInt(m.duration, 10) || 0), 0);
+        const bAvg = books.length ? (books.reduce((s, b) => s + parseRating(b.rating), 0) / books.length).toFixed(1) : "0";
+        const cBad = books.filter((b) => normalizeBookType(b.type) === "Badiiy").length;
+        const cRiv = books.filter((b) => normalizeBookType(b.type) === "Shaxsiy rivojlanish").length;
+        const cIlm = books.filter((b) => normalizeBookType(b.type) === "Ilmiy").length;
+        const top = [...books].sort((a, b) => parseRating(b.rating) - parseRating(a.rating)).slice(0, 5);
+        const text = `📚 ${yearLabel}-yilgi Sarhisobim\n\n📖 Kitoblar: ${books.length} ta (${fmtNum(pages)} bet)\n⭐ Oʻrtacha baho: ${bAvg}/10\n• Badiiy: ${cBad} ta\n• Shaxsiy rivojlanish: ${cRiv} ta\n• Ilmiy: ${cIlm} ta\n\n🎬 Kino / Serial: ${movies.length} ta (${fmtHours(mins)})\n\n🏆 Top-5 kitoblar:\n${top.map((b, i) => `${i + 1}. «${b.title}» (${b.author}) — ${parseRating(b.rating)}/10`).join("\n")}\n\n#sarhisob #mutolaa`;
+        await navigator.clipboard.writeText(text);
+        toast("Telegram posti nusxalandi!");
+      } else if (action === "download-sarhisob-png") {
+        downloadSarhisobPng(el.dataset.card);
+      } else if (action === "generate-ai-insights") {
+        const btn = $("aiInsightsBtn");
+        btn.disabled = true;
+        btn.textContent = "Tahlil qilinmoqda...";
+        try {
+          const { books, movies, yearLabel } = getSarhisobData();
+          const summary = `Books: ${books.map((b) => `${b.title} (${b.author}, ${b.type}, ${b.rating}/10)`).join("; ")}. Movies: ${movies.map((m) => `${m.title} (${m.category}, ${m.rating}/10)`).join("; ")}`;
+          const prompt = `Analyze this user's ${yearLabel} reading & watching list and respond in Uzbek (Latin) as strict JSON:
+{"points":[{"title":"short title","desc":"1-2 sentences"},{"title":"short title","desc":"1-2 sentences"},{"title":"short title","desc":"1-2 sentences"}],"quote":"one inspiring Uzbek quote about reading/cinema"}
+Data: ${summary}`;
+          const raw = await callGemini(prompt, true);
+          state.aiInsights = JSON.parse(raw.replace(/```json|```/g, "").trim());
+          renderSarhisob();
+          toast("AI xulosalari yaratildi!");
+        } catch (err) {
+          toast("AI xatoligi: " + err.message);
+        } finally {
+          if ($("aiInsightsBtn")) {
+            $("aiInsightsBtn").disabled = false;
+            $("aiInsightsBtn").textContent = "✨ AI xulosa yaratish";
+          }
+        }
+      } else if (action === "switch-rec-tab") {
+        state.activeRecTab = el.dataset.rectab;
+        document.querySelectorAll("[data-action='switch-rec-tab']").forEach((b) => b.classList.toggle("active", b.dataset.rectab === state.activeRecTab));
+        ["ai", "plan", "done"].forEach((k) => $(`recPanel-${k}`).classList.toggle("hidden", k !== state.activeRecTab));
+      } else if (action === "generate-ai-recs") {
+        const btn = $("aiRecBtn");
+        btn.disabled = true;
+        btn.textContent = "Tavsiyalar tayyorlanmoqda...";
+        try {
+          const type = $("aiRecType").value;
+          const mood = $("aiRecMood").value.trim();
+          const exclude = [
+            ...state.books.map((b) => b.title),
+            ...state.movies.map((m) => m.title),
+            ...state.completed.map((c) => c.title)
+          ].join(", ");
+          const favorites = (type === "kitob" ? state.books : state.movies)
+            .filter((x) => parseRating(x.rating) >= 8.5)
+            .map((x) => x.title)
+            .slice(0, 10)
+            .join(", ");
+          const prompt = `Recommend 5 ${type === "kitob" ? "books" : "movies, TV series, or animations"} in Uzbek (Latin script).
+User's favorites: ${favorites || "classic literature, sci-fi, psychology, gripping dramas"}.
+Requested mood/topic: ${mood || "varied high-quality picks"}.
+STRICTLY EXCLUDE these already read/watched titles: ${exclude || "none"}.
+Return ONLY a valid JSON array of 5 objects: [{"title":"...","creator":"author or director","genre":"...","reason":"1-2 sentence Uzbek explanation"}]`;
+          const raw = await callGemini(prompt, true);
+          const arr = JSON.parse(raw.replace(/```json|```/g, "").trim());
+          state.aiRecs = (Array.isArray(arr) ? arr : []).map((x) => ({ ...x, type }));
+          renderRecommendations();
+          toast("5 ta shaxsiy tavsiya tayyor!");
+        } catch (err) {
+          toast("AI tavsiya xatoligi: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✨ Tavsiya olish";
+        }
+      } else if (action === "rec-add-plan") {
+        const r = state.aiRecs[parseInt(el.dataset.idx, 10)];
+        if (r && !state.watchlist.some((w) => w.title.toLowerCase() === r.title.toLowerCase())) {
+          state.watchlist.unshift({ id: uidGen("pl"), type: r.type, title: r.title, creator: r.creator || "" });
+          persistData();
+          toast("Rejaga qoʻshildi!");
+        }
+      } else if (action === "rec-mark-done") {
+        const r = state.aiRecs[parseInt(el.dataset.idx, 10)];
+        if (r && !state.completed.some((c) => c.title.toLowerCase() === r.title.toLowerCase())) {
+          state.completed.unshift({ id: uidGen("dn"), type: r.type, title: r.title, creator: r.creator || "" });
+          persistData();
+          toast(r.type === "kitob" ? "«Oʻqiganman» roʻyxatiga qoʻshildi!" : "«Koʻrganman» roʻyxatiga qoʻshildi!");
+        }
+      } else if (action === "rec-move-rated") {
+        const r = state.aiRecs[parseInt(el.dataset.idx, 10)];
+        if (r) r.type === "kitob" ? openBookModal(null, r) : openMovieModal(null, r);
+      } else if (action === "add-plan-manual") {
+        const title = $("planAddTitle").value.trim();
+        if (!title) return;
+        state.watchlist.unshift({ id: uidGen("pl"), type: $("planAddType").value, title, creator: $("planAddCreator").value.trim() });
+        $("planAddTitle").value = "";
+        $("planAddCreator").value = "";
+        persistData();
+        toast("Rejaga qoʻshildi!");
+      } else if (action === "plan-to-done") {
+        const item = state.watchlist.find((x) => x.id === el.dataset.id);
+        if (!item) return;
+        state.watchlist = state.watchlist.filter((x) => x.id !== item.id);
+        if (!state.completed.some((c) => c.title.toLowerCase() === item.title.toLowerCase())) {
+          state.completed.unshift({ id: uidGen("dn"), type: item.type, title: item.title, creator: item.creator });
+        }
+        persistData();
+        toast("Bajarilganlar roʻyxatiga oʻtkazildi!");
+      } else if (action === "plan-to-rated") {
+        const item = state.watchlist.find((x) => x.id === el.dataset.id);
+        if (item) item.type === "kitob" ? openBookModal(null, item) : openMovieModal(null, item);
+      } else if (action === "delete-plan") {
+        state.watchlist = state.watchlist.filter((x) => x.id !== el.dataset.id);
+        persistData();
+      } else if (action === "add-done-manual") {
+        const title = $("doneAddTitle").value.trim();
+        if (!title) return;
+        state.completed.unshift({ id: uidGen("dn"), type: $("doneAddType").value, title, creator: $("doneAddCreator").value.trim() });
+        $("doneAddTitle").value = "";
+        $("doneAddCreator").value = "";
+        persistData();
+        toast("Roʻyxatga qoʻshildi!");
+      } else if (action === "done-to-rated") {
+        const item = state.completed.find((x) => x.id === el.dataset.id);
+        if (item) item.type === "kitob" ? openBookModal(null, item) : openMovieModal(null, item);
+      } else if (action === "delete-done") {
+        state.completed = state.completed.filter((x) => x.id !== el.dataset.id);
+        persistData();
+      } else if (action === "open-member") {
+        const uid = el.dataset.uid;
+        if (!uid) return;
+        state.activeMemberUid = uid;
+        state.activeMemberTab = "books";
+        document.querySelectorAll("[data-action='member-subtab']").forEach((b) => b.classList.toggle("active", b.dataset.mtab === "books"));
+        $("memberYearFilter").value = "all";
+        renderMemberModal();
+        openModal("memberModal");
+      } else if (action === "member-subtab") {
+        state.activeMemberTab = el.dataset.mtab;
+        document.querySelectorAll("[data-action='member-subtab']").forEach((b) => b.classList.toggle("active", b.dataset.mtab === state.activeMemberTab));
+        renderMemberModal();
+      } else if (action === "member-add-plan") {
+        const { type, title, creator } = el.dataset;
+        if (!state.watchlist.some((w) => w.title.toLowerCase() === title.toLowerCase())) {
+          state.watchlist.unshift({ id: uidGen("pl"), type, title, creator });
+          persistData();
+          toast("Rejangizga qoʻshildi!");
+        } else {
+          toast("Bu asar allaqachon rejangizda bor.");
+        }
+      } else if (action === "member-add-done") {
+        const { type, title, creator } = el.dataset;
+        if (!state.completed.some((c) => c.title.toLowerCase() === title.toLowerCase())) {
+          state.completed.unshift({ id: uidGen("dn"), type, title, creator });
+          persistData();
+          toast(type === "kitob" ? "«Oʻqiganman» roʻyxatiga qoʻshildi!" : "«Koʻrganman» roʻyxatiga qoʻshildi!");
+        } else {
+          toast("Bu asar allaqachon roʻyxatda bor.");
+        }
+      } else if (action === "open-studio-blank") {
+        openStudio({ title: "", creator: "", rating: "9.5", review: "", typeLabel: "KITOB TAQRIZI" });
+      } else if (action === "open-studio-book") {
+        const b = state.books.find((x) => x.id === el.dataset.id);
+        if (b) openStudio({ title: b.title, creator: b.author, rating: parseRating(b.rating), review: b.review, coverUrl: b.coverUrl, typeLabel: "KITOB TAQRIZI" });
+      } else if (action === "open-studio-movie") {
+        const m = state.movies.find((x) => x.id === el.dataset.id);
+        if (m) openStudio({ title: m.title, creator: m.director, rating: parseRating(m.rating), review: m.review, coverUrl: m.posterUrl, typeLabel: m.category === "Serial" ? "SERIAL TAQRIZI" : m.category === "Multfilm" ? "MULTFILM TAQRIZI" : "KINO TAQRIZI" });
+      } else if (action === "open-studio-review") {
+        const r = state.reviews.find((x) => x.id === el.dataset.id);
+        if (r) openStudio({ title: r.title, creator: r.creator, rating: parseRating(r.rating), review: r.text, coverUrl: r.coverUrl, typeLabel: r.type === "kitob" ? "KITOB TAQRIZI" : "KINO TAQRIZI" });
+      } else if (action === "download-studio-png") {
+        drawStudioCanvas();
+        const a = document.createElement("a");
+        a.download = `sarhisob-post-${Date.now()}.png`;
+        a.href = $("studioCanvas").toDataURL("image/png");
+        a.click();
+        toast("Post rasmi yuklab olindi!");
+      } else if (action === "copy-studio-text") {
+        await navigator.clipboard.writeText($("studioTelegramOut").value);
+        toast("Telegram post matni nusxalandi!");
+      } else if (action === "polish-studio-ai") {
+        const btn = $("studioAiBtn");
+        btn.disabled = true;
+        btn.textContent = "Yozilmoqda...";
+        try {
+          const prompt = `Write a polished, engaging, clean Uzbek (Latin script) Telegram channel review post for "${$("studioTitle").value}" by "${$("studioCreator").value}" (rating ${$("studioRating").value}/10). Base it on these notes: "${$("studioReview").value}". Quote: "${$("studioQuote").value}". End with signature "${$("studioHandle").value}". Keep it concise and tasteful with minimal emojis.`;
+          const text = await callGemini(prompt, false);
+          $("studioTelegramOut").value = text;
+          toast("Post matni AI bilan sayqallandi!");
+        } catch (err) {
+          toast("AI xatoligi: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✨ AI bilan chiroylilash";
+        }
+      }
+    });
+
+    // Form Submissions
+    $("bookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("bookId").value || uidGen("bk");
+      const book = {
+        id,
+        title: $("bookTitle").value.trim(),
+        author: $("bookAuthor").value.trim(),
+        genre: $("bookGenre").value.trim(),
+        year: normalizeYear($("bookYear").value),
+        month: $("bookMonth").value,
+        type: normalizeBookType($("bookType").value),
+        format: $("bookFormat").value,
+        lang: $("bookLang").value,
+        pages: parseInt($("bookPages").value, 10) || 0,
+        rating: parseRating($("bookRating").value),
+        coverUrl: $("bookCover").value.trim(),
+        review: $("bookReview").value.trim()
+      };
+
+      const idx = state.books.findIndex((b) => b.id === id);
+      if (idx >= 0) state.books[idx] = book; else state.books.unshift(book);
+      persistData();
+
+      if ($("bookShareLenta").checked && book.review) {
+        await publishReviewToLenta({
+          type: "kitob",
+          title: book.title,
+          creator: book.author,
+          rating: book.rating,
+          coverUrl: book.coverUrl,
+          text: book.review,
+          spoiler: $("bookSpoiler").checked
+        });
+      }
+
+      closeModal("bookModal");
+      toast("Kitob saqlandi!");
+    });
+
+    $("movieForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("movieId").value || uidGen("mv");
+      const movie = {
+        id,
+        title: $("movieTitle").value.trim(),
+        category: $("movieCategory").value,
+        director: $("movieDirector").value.trim(),
+        year: normalizeYear($("movieYear").value),
+        month: $("movieMonth").value,
+        duration: parseInt($("movieDuration").value, 10) || 0,
+        imdbRating: $("movieImdbRating").value.trim(),
+        releaseYear: $("movieReleaseYear").value.trim(),
+        genre: $("movieGenre").value.trim(),
+        rating: parseRating($("movieRating").value),
+        posterUrl: $("moviePoster").value.trim(),
+        review: $("movieReview").value.trim()
+      };
+
+      const idx = state.movies.findIndex((m) => m.id === id);
+      if (idx >= 0) state.movies[idx] = movie; else state.movies.unshift(movie);
+      persistData();
+
+      if ($("movieShareLenta").checked && movie.review) {
+        await publishReviewToLenta({
+          type: movie.category.toLowerCase(),
+          title: movie.title,
+          creator: movie.director,
+          rating: movie.rating,
+          coverUrl: movie.posterUrl,
+          text: movie.review,
+          spoiler: $("movieSpoiler").checked
+        });
+      }
+
+      closeModal("movieModal");
+      toast("Kino / Serial saqlandi!");
+    });
+
+    $("reviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await publishReviewToLenta({
+        type: $("revType").value,
+        title: $("revTitle").value.trim(),
+        creator: $("revCreator").value.trim(),
+        rating: $("revRating").value,
+        coverUrl: $("revCover").value.trim(),
+        text: $("revText").value.trim(),
+        spoiler: $("revSpoiler").checked
+      });
+      closeModal("reviewModal");
+    });
+
+    // Live Filters & Inputs
+    ["lentaSearch", "lentaFilter"].forEach((id) => $(id)?.addEventListener("input", renderLenta));
+    ["bookSearch", "bookYearFilter", "bookTypeFilter", "bookFormatFilter", "bookLangFilter"].forEach((id) => $(id)?.addEventListener("input", renderBooks));
+    ["movieSearch", "movieYearFilter", "movieCatFilter"].forEach((id) => $(id)?.addEventListener("input", renderMovies));
+    ["sarhisobYearFilter", "sarhisobModeFilter"].forEach((id) => $(id)?.addEventListener("change", renderSarhisob));
+    $("doneFilterType")?.addEventListener("change", renderRecommendations);
+    $("memberYearFilter")?.addEventListener("change", renderMemberModal);
+    $("movieCategory")?.addEventListener("change", toggleSeriesCalc);
+
+    // Live Cover/Poster Preview & Upload
+    $("bookCover")?.addEventListener("input", () => {
+      const v = $("bookCover").value.trim();
+      $("bookCoverPreview").src = v;
+      $("bookCoverPreview").classList.toggle("hidden", !v);
+    });
+    $("moviePoster")?.addEventListener("input", () => {
+      const v = $("moviePoster").value.trim();
+      $("moviePosterPreview").src = v;
+      $("moviePosterPreview").classList.toggle("hidden", !v);
+    });
+
+    $("bookCoverFile")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file, 260);
+      $("bookCover").value = dataUrl;
+      $("bookCoverPreview").src = dataUrl;
+      $("bookCoverPreview").classList.remove("hidden");
+      toast("Muqova yuklandi!");
+    });
+
+    $("moviePosterFile")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImageFile(file, 260);
+      $("moviePoster").value = dataUrl;
+      $("moviePosterPreview").src = dataUrl;
+      $("moviePosterPreview").classList.remove("hidden");
+      toast("Poster yuklandi!");
+    });
+
+    // Studio Live Re-render
+    ["studioTheme", "studioRatio", "studioTitle", "studioCreator", "studioType", "studioRating", "studioReview", "studioQuote", "studioHandle", "studioTextStyle"].forEach((id) => {
+      $(id)?.addEventListener("input", () => {
+        if (id === "studioHandle") localStorage.setItem(HANDLE_KEY, $("studioHandle").value.trim());
+        drawStudioCanvas();
+        updateStudioTelegramText();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+      }
+    });
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    (function boot() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      $("themeToggleBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+      populateSelects();
+      loadLocal();
+      renderAll();
+      initFirebase();
+    })();
+  </script>
+</body>
+</html>
